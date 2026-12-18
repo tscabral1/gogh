@@ -1,0 +1,27 @@
+:root {
+  --motion-instant: 0ms;
+  --motion-fast: 100ms;
+  --motion-normal: 150ms;
+  --motion-medium: 200ms;
+  --motion-slow: 250ms;
+  --ease-color: linear;
+  --ease-enter: ease-out;
+  --ease-exit: ease-in;
+  --ease-state: ease-in-out;
+}
+:root {
+  --gogh-motion-instant: var(--motion-instant);
+  --gogh-motion-fast: var(--motion-fast);
+  --gogh-motion-normal: var(--motion-normal);
+  --gogh-motion-medium: var(--motion-medium);
+  --gogh-motion-slow: var(--motion-slow);
+}
+@media (prefers-reduced-motion: reduce) {
+:root {
+  --gogh-motion-instant: var(--motion-instant);
+  --gogh-motion-fast: var(--motion-instant);
+  --gogh-motion-normal: var(--motion-instant);
+  --gogh-motion-medium: var(--motion-instant);
+  --gogh-motion-slow: var(--motion-instant);
+}
+}

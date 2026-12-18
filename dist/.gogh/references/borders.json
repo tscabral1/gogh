@@ -1,0 +1,20 @@
+{
+  "border-width": "1px",
+  "border-indicator-width": "2px",
+  "light-border-subtle": "var(--neutral-100)",
+  "dark-border-subtle": "var(--neutral-800)",
+  "light-border-default": "var(--neutral-200)",
+  "dark-border-default": "var(--neutral-700)",
+  "light-border-emphasis": "var(--neutral-300)",
+  "dark-border-emphasis": "var(--neutral-600)",
+  "light-border-divider": "var(--neutral-200)",
+  "dark-border-divider": "var(--neutral-700)",
+  "light-border-field": "var(--neutral-500)",
+  "dark-border-field": "var(--neutral-400)",
+  "light-border-field-hover": "var(--neutral-600)",
+  "dark-border-field-hover": "var(--neutral-300)",
+  "light-color-focus": "var(--neutral-900)",
+  "dark-color-focus": "var(--neutral-50)",
+  "light-border-disabled": "var(--neutral-200)",
+  "dark-border-disabled": "var(--neutral-700)"
+}

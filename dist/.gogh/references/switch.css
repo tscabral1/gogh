@@ -1,0 +1,67 @@
+:root[data-theme="light"] {
+  --switch-track-on: var(--neutral-900);
+  --switch-thumb-off: var(--white);
+  --switch-thumb-on: var(--white);
+  --switch-track-disabled: var(--neutral-200);
+  --switch-thumb-disabled: var(--neutral-400);
+}
+:root[data-theme="dark"] {
+  --switch-track-on: var(--neutral-50);
+  --switch-thumb-off: var(--neutral-950);
+  --switch-thumb-on: var(--neutral-900);
+  --switch-track-disabled: var(--neutral-700);
+  --switch-thumb-disabled: var(--neutral-500);
+}
+.gogh-switch {
+  --gogh-switch-height: 24px;
+  --switch-width: 44px;
+  --switch-travel: calc(var(--switch-width) - var(--gogh-switch-height));
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font: 400 .875rem/1.5 var(--gogh-family);
+  cursor: pointer;
+}
+@media (min-width: 1024px) {
+  .gogh-switch { --gogh-switch-height: 22px; --switch-width: 40px; }
+}
+.gogh-switch > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.gogh-switch .gogh-field-helper { display: block; }
+.gogh-switch > input[role="switch"] {
+  appearance: none;
+  box-sizing: border-box;
+  flex: none;
+  width: var(--switch-width);
+  height: var(--gogh-switch-height);
+  padding: 2px;
+  margin: 0;
+  border: none;
+  border-radius: calc(var(--gogh-switch-height) / 2);
+  background: var(--neutral-500);
+  box-shadow: none;
+  cursor: inherit;
+}
+.gogh-switch > input::before {
+  content: "";
+  display: block;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--switch-thumb-off);
+  transition: transform var(--gogh-motion-normal) var(--ease-state);
+}
+.gogh-switch > input[role="switch"]:checked { background: var(--switch-track-on); }
+.gogh-switch > input:checked::before {
+  background: var(--switch-thumb-on);
+  transform: translateX(var(--switch-travel));
+}
+.gogh-switch > input:checked:dir(rtl)::before {
+  transform: translateX(calc(-1 * var(--switch-travel)));
+}
+.gogh-switch:has(> input:disabled) { cursor: not-allowed; }
+.gogh-switch > input[role="switch"]:disabled { background: var(--switch-track-disabled); }
+.gogh-switch > input:disabled::before { background: var(--switch-thumb-disabled); }
+@media (forced-colors: active) {
+  .gogh-switch > input[role="switch"] { appearance: auto; }
+  .gogh-switch > input::before { display: none; }
+}

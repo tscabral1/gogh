@@ -1,0 +1,42 @@
+.gogh-field label [data-gogh-marker="optional"] { color: var(--text-secondary); }
+.gogh-field label [data-gogh-marker="required"] { color: var(--status-error-foreground); }
+.gogh-field {
+  position: relative;
+  min-width: 0;
+  --label-size: .75rem;
+  --label-duration: var(--gogh-motion-normal, 150ms);
+}
+.gogh-field > :is(input, textarea) + label {
+  position: absolute;
+  inset-inline-start: var(--label-inset, 9px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--surface-input);
+  color: var(--text-label);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.2;
+  padding-inline: 4px;
+  cursor: text;
+  transition: top var(--label-duration) var(--ease-state, ease-in-out),
+              font-size var(--label-duration) var(--ease-state, ease-in-out);
+}
+.gogh-field > textarea + label { top: calc(1px + var(--space-3, .75rem) + .75rem); }
+.gogh-field > :is(input, textarea):is(:focus, :not(:placeholder-shown), :autofill) + label {
+  top: 0;
+  font-size: var(--label-size);
+}
+.gogh-field > :is(input, textarea)::placeholder {
+  color: var(--text-placeholder);
+  opacity: 0;
+  transition: none;
+}
+.gogh-field > :is(input, textarea):focus:placeholder-shown::placeholder {
+  opacity: 1;
+  transition: opacity 0s var(--label-duration);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gogh-field > :is(input, textarea) + label,
+  .gogh-field > :is(input, textarea):focus:placeholder-shown::placeholder { transition: none; }
+}

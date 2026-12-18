@@ -1,0 +1,43 @@
+<!doctype html><html lang="en-US"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gogh · Semantic colors</title>
+<style>/*FONT*/
+*{box-sizing:border-box}body{margin:0;background:#fafafa;color:#171717;font:500 15px/1.5 "Plus Jakarta Sans",sans-serif}main{max-width:1104px;margin:auto;padding:24px 16px 56px}header,nav,.bar,.row,.sample,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.bar,.row{justify-content:space-between}header{border-bottom:1px solid #d4d4d4;padding-bottom:16px}strong{font-size:22px;letter-spacing:-1px}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.045em;margin:32px 0 4px}p{margin:0 0 20px;color:#525252}button,select{font:inherit;color:inherit;min-height:48px;background:white;border:1px solid #a3a3a3;border-radius:8px;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{background:#171717;color:white;border-color:#171717}button:hover,select:hover{border-color:#171717}:focus-visible{outline:2px solid currentColor;outline-offset:3px}nav,.tools{gap:8px}nav button{flex:auto}.bar{margin-bottom:20px}.grid{display:grid;gap:16px}article{padding:16px;background:white;border:1px solid #d4d4d4;border-radius:12px;min-width:0}article.dark{background:#171717;color:#fafafa;border-color:#404040}h2{font-size:20px;margin:0 0 16px}section{border-top:1px solid #e5e5e5;padding:12px 0}.dark section{border-color:#404040}section:last-child{padding-bottom:0}.row{font-size:14px;margin-bottom:8px}.sample{font-size:14px;min-height:48px;gap:8px;padding:12px;border-radius:8px;flex-wrap:nowrap}svg{flex:none}.danger{width:fit-content;padding:12px 16px;font-weight:600}small{font-size:13px;color:#525252}.dark small{color:#d4d4d4}.code{display:block;font:13px/1.6 monospace;margin-top:6px}footer{margin-top:20px}summary{cursor:pointer;padding:14px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}label{font-size:14px}#hint{margin-bottom:16px;font-size:14px}input{width:18px;height:18px;vertical-align:middle;accent-color:#171717}label{display:flex;align-items:center;min-height:48px;gap:6px;cursor:pointer}
+@media(min-width:760px){main{padding:28px 32px}.grid.two{grid-template-columns:1fr 1fr}article{padding:24px}.sample{font-size:15px}}
+</style>
+<main><header><strong>Gogh</strong><small>Color study · Lucide</small><button id="save">Download proposal</button></header>
+<h1>Semantic colors</h1><p>Compare the same message in each theme. The three proposals are under evaluation.</p>
+<div class="bar"><nav aria-label="Color proposal"><button data-i="0">A · Soft</button><button data-i="1">B · Balanced</button><button data-i="2">C · Intense</button></nav><div class="tools"><label><input id="hex" type="checkbox" checked>HEX values</label><select id="mode" aria-label="Displayed themes"><option value="both">Two themes</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div>
+<p id="hint" aria-live="polite"></p><div class="grid" id="grid"></div>
+<footer><p>Hex values show text first and background second. Resting text must have at least 4.5:1 contrast. The button is a visual sample. Exporting JSON saves this proposal without changing the skill.</p><details><summary>Credits and licenses</summary><pre id="credits"></pre></details></footer></main>
+<script>
+const icons=/*ICONS*/,licenses=/*LICENSES*/;
+const rows=[['Success','Green','Changes saved.'],['Error','Red','Please provide a valid email.'],['Warning','Amber','Your session expires in five minutes.'],['Information','Blue','The report includes data until yesterday.'],['Neutral','Neutral','Draft in review.'],['Destructive','Red','Delete Project']]
+const variants=[
+['A','Unsaturated tones and near-neutral backgrounds.', '356449 F3F8F5 9BCBAB 19271E','934545 FCF5F5 EBB0B0 301E1E','795519 FBF8F1 E2C38F 2C251A','3C5F88 F4F7FB ABC8ED 1B2634','525252 F5F5F5 D4D4D4 262626','FFFFFF 974848 270D0D EBAAAA'],
+['B','Soft backgrounds with text and icons in well-defined colors.', '166534 F0FDF4 86EFAC 102D20','B91C1C FEF2F2 FCA5A5 381A1A','92400E FFFBEB FCD34D 33250E','1D4ED8 EFF6FF 93C5FD 152946','404040 F5F5F5 E5E5E5 262626','FFFFFF B91C1C 240808 F87171'],
+['C','More contrast between each message and the surrounding surface.', '14532D DCFCE7 BBF7D0 14532D','991B1B FEE2E2 FECACA 651D1D','78350F FEF3C7 FDE68A 55300E','1E40AF DBEAFE BFDBFE 1E3A8A','262626 E5E5E5 FAFAFA 404040','FFFFFF 991B1B 200606 FF6464']]
+/*CONTRAST*/
+const $=id=>document.getElementById(id)
+let current=1,data
+$('credits').textContent=licenses
+function render(){
+const [name,desc,...pairs]=variants[current]
+data={proposal:name,themes:{}}
+document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+$('grid').className='grid '+($('mode').value==='both'?'two':'')
+$('grid').innerHTML=['light','dark'].map((theme,t)=>{
+const list=data.themes[theme]=rows.map(([role,family],i)=>{
+const [fg,bg]=pairs[i].split(' ').slice(t*2,t*2+2).map(v=>'#'+v)
+const {ratio,meets4_5}=contrast(fg,bg)
+if(!meets4_5)throw Error(role)
+return {role,family,fg,bg,ratio}
+})
+if(!['both',theme].includes($('mode').value))return ''
+return '<article class="'+theme+'"><h2>'+(t?'Dark theme':'Light theme')+'</h2>'+list.map(({role,family,fg,bg,ratio},i)=>'<section><div class="row"><b>'+role+' · '+family+'</b><small>'+ratio.toFixed(2).replace('.', '.')+':1</small></div><div class="sample '+(i===5?'danger':'')+'" style="color:'+fg+';background:'+bg+'"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">'+icons[i]+'</svg>'+rows[i][2]+'</div>'+($('hex').checked?'<small class="code">'+fg+' / '+bg+'</small>':'')+'</section>').join('')+'</article>'
+}).join('')
+$('hint').textContent=name+' · '+desc
+}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{current=i;render()})
+$('mode').onchange=$('hex').onchange=render
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='Gogh-'+data.proposal+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+render()
+</script></html>

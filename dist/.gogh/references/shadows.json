@@ -1,0 +1,12 @@
+{
+  "light-shadow-none": "none",
+  "dark-shadow-none": "none",
+  "light-shadow-xs": "0 1px 2px rgb(0 0 0 / 4%)",
+  "dark-shadow-xs": "0 1px 2px rgb(0 0 0 / 12%)",
+  "light-shadow-sm": "0 2px 4px rgb(0 0 0 / 6%)",
+  "dark-shadow-sm": "0 2px 4px rgb(0 0 0 / 16%)",
+  "light-shadow-md": "0 4px 12px rgb(0 0 0 / 8%)",
+  "dark-shadow-md": "0 4px 12px rgb(0 0 0 / 20%)",
+  "light-shadow-lg": "0 8px 24px rgb(0 0 0 / 12%)",
+  "dark-shadow-lg": "0 8px 24px rgb(0 0 0 / 24%)"
+}

@@ -1,0 +1,47 @@
+const assert=require('node:assert/strict')
+const {chromium}=require('playwright')
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome'})
+ try{
+  const p=await browser.newPage({offline:true,reducedMotion:'reduce'})
+  await p.setContent('<html data-theme="light"><div class="gogh-field"><textarea id="t" placeholder=" "></textarea><label for="t">Message</label></div><textarea id="src"></textarea></html>')
+  for(const name of ['neutral','typography','spacing','borders','radius','text-colors','surface-colors','controls','floating-label'])await p.addStyleTag({path:require.resolve('../dist/.gogh/references/'+name+'.css')})
+  const t=p.locator('#t'),height=async()=> (await t.boundingBox()).height
+  for(const width of [320,1023,1024]){
+   await p.setViewportSize({width,height:800})
+   for(const [id,min,max] of [['comment',2,6],['bio',3,8],['description',4,12],['notes',4,12],['contact',5,15],['long',8,20],['chat',1,6]]){
+    await t.evaluate((e,[id,min])=>{e.dataset.goghTextarea=id;e.rows=min},[id,min])
+    await t.fill('');await t.blur()
+    assert.equal(await height(),min*24+26,id)
+    assert.equal(await t.evaluate(e=>getComputedStyle(e).resize),width<1024?'none':'vertical')
+    await t.focus()
+    assert.equal(await height(),min*24+26)
+    await t.fill('a\n'.repeat(min)+'b')
+    assert.equal(await height(),(min+1)*24+26)
+    await t.fill('a\n'.repeat(max)+'b')
+    assert.equal(await height(),max*24+26)
+    assert.ok(await t.evaluate(e=>e.scrollHeight>e.clientHeight))
+    await t.fill('a')
+    assert.equal(await height(),min*24+26)
+   }
+   console.log(width,'OK')
+  }
+  await p.locator('#src').fill('a\n'.repeat(10))
+  await p.locator('#src').selectText();await p.keyboard.press('Control+c')
+  await t.fill('');await p.keyboard.press('Control+v')
+  assert.equal(await height(),170)
+  await t.evaluate(e=>e.style.setProperty('--textarea-available','112px'))
+  assert.equal(await height(),112)
+  assert.equal(await t.evaluate(e=>e.selectionStart),20)
+  await t.evaluate(e=>e.style.removeProperty('--textarea-available'))
+  await t.fill('')
+  const {x,y,width,height:h}=await t.boundingBox()
+  await p.mouse.move(x+width-4,y+h-4);await p.mouse.down()
+  await p.mouse.move(x+width-4,y+h+46,{steps:5});await p.mouse.up()
+  const resized=await height()
+  assert.ok(resized>h)
+  await t.fill('abc');await t.fill('')
+  assert.equal(await height(),resized)
+  console.log('manual',resized)
+ }finally{await browser.close()}
+})()

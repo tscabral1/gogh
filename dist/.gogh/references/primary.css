@@ -1,0 +1,18 @@
+:root {
+  --light-primary: var(--neutral-900);
+  --dark-primary: var(--neutral-50);
+  --light-primary-foreground: var(--neutral-50);
+  --dark-primary-foreground: var(--neutral-900);
+  --light-primary-hover: var(--neutral-800);
+  --dark-primary-hover: var(--neutral-200);
+}
+:root[data-theme="light"] {
+  --primary: var(--light-primary);
+  --primary-foreground: var(--light-primary-foreground);
+  --primary-hover: var(--light-primary-hover);
+}
+:root[data-theme="dark"] {
+  --primary: var(--dark-primary);
+  --primary-foreground: var(--dark-primary-foreground);
+  --primary-hover: var(--dark-primary-hover);
+}

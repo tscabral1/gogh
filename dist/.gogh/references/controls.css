@@ -1,0 +1,133 @@
+:root {
+  --gogh-mobile-button-sm: 40px;
+  --gogh-tablet-button-sm: 36px;
+  --gogh-desktop-button-sm: 32px;
+  --gogh-mobile-button: 48px;
+  --gogh-tablet-button: 44px;
+  --gogh-desktop-button: 40px;
+  --gogh-mobile-button-lg: 56px;
+  --gogh-tablet-button-lg: 52px;
+  --gogh-desktop-button-lg: 48px;
+  --gogh-mobile-input: 48px;
+  --gogh-tablet-input: 44px;
+  --gogh-desktop-input: 40px;
+  --gogh-mobile-select: 48px;
+  --gogh-tablet-select: 44px;
+  --gogh-desktop-select: 40px;
+  --gogh-mobile-search: 48px;
+  --gogh-tablet-search: 44px;
+  --gogh-desktop-search: 40px;
+  --gogh-mobile-checkbox: 20px;
+  --gogh-tablet-checkbox: 20px;
+  --gogh-desktop-checkbox: 18px;
+  --gogh-mobile-radio: 20px;
+  --gogh-tablet-radio: 20px;
+  --gogh-desktop-radio: 18px;
+  --gogh-mobile-action-icon: 20px;
+  --gogh-tablet-action-icon: 20px;
+  --gogh-desktop-action-icon: 20px;
+  --gogh-mobile-menu-item: 48px;
+  --gogh-tablet-menu-item: 44px;
+  --gogh-desktop-menu-item: 40px;
+  --gogh-target-touch: 48px;
+  --gogh-target-fine: 44px;
+}
+:root {
+  --gogh-size-button-sm: var(--gogh-mobile-button-sm);
+  --gogh-size-button: var(--gogh-mobile-button);
+  --gogh-size-button-lg: var(--gogh-mobile-button-lg);
+  --gogh-size-input: var(--gogh-mobile-input);
+  --gogh-size-select: var(--gogh-mobile-select);
+  --gogh-size-search: var(--gogh-mobile-search);
+  --gogh-size-checkbox: var(--gogh-mobile-checkbox);
+  --gogh-size-radio: var(--gogh-mobile-radio);
+  --gogh-size-action-icon: var(--gogh-mobile-action-icon);
+  --gogh-size-menu-item: var(--gogh-mobile-menu-item);
+}
+@media (min-width: 768px) {
+:root {
+  --gogh-size-button-sm: var(--gogh-tablet-button-sm);
+  --gogh-size-button: var(--gogh-tablet-button);
+  --gogh-size-button-lg: var(--gogh-tablet-button-lg);
+  --gogh-size-input: var(--gogh-tablet-input);
+  --gogh-size-select: var(--gogh-tablet-select);
+  --gogh-size-search: var(--gogh-tablet-search);
+  --gogh-size-menu-item: var(--gogh-tablet-menu-item);
+}
+}
+@media (min-width: 1024px) {
+:root {
+  --gogh-size-button-sm: var(--gogh-desktop-button-sm);
+  --gogh-size-button: var(--gogh-desktop-button);
+  --gogh-size-button-lg: var(--gogh-desktop-button-lg);
+  --gogh-size-input: var(--gogh-desktop-input);
+  --gogh-size-select: var(--gogh-desktop-select);
+  --gogh-size-search: var(--gogh-desktop-search);
+  --gogh-size-checkbox: var(--gogh-desktop-checkbox);
+  --gogh-size-radio: var(--gogh-desktop-radio);
+  --gogh-size-menu-item: var(--gogh-desktop-menu-item);
+}
+}
+
+.gogh-target {
+  box-sizing: border-box;
+  min-width: var(--gogh-target-touch);
+  min-height: var(--gogh-target-touch);
+}
+.gogh-target.gogh-inline-link { display: inline-block; }
+@media (any-pointer: fine) and (not (any-pointer: coarse)) {
+  :root:not([data-gogh-touch]) .gogh-target {
+    min-width: var(--gogh-target-fine);
+    min-height: var(--gogh-target-fine);
+  }
+  :root:not([data-gogh-touch]) .gogh-target.gogh-inline-link {
+    display: inline;
+    min-width: auto;
+    min-height: auto;
+  }
+}
+
+:root {
+  --gogh-focus-width: 2px;
+  --gogh-focus-offset: 2px;
+}
+
+:focus-visible,
+:where(textarea, input:not([type]), input[type="text"], input[type="email"],
+  input[type="search"], input[type="tel"], input[type="url"], input[type="number"],
+  input[type="password"], [contenteditable]:not([contenteditable="false"])):focus {
+  outline: var(--gogh-focus-width) solid var(--color-focus, Highlight);
+  outline-offset: var(--gogh-focus-offset);
+}
+textarea[data-gogh-textarea="comment"] { --rows-min: 2; --rows-max: 6; }
+textarea[data-gogh-textarea="bio"] { --rows-min: 3; --rows-max: 8; }
+textarea[data-gogh-textarea="description"] { --rows-min: 4; --rows-max: 12; }
+textarea[data-gogh-textarea="notes"] { --rows-min: 4; --rows-max: 12; }
+textarea[data-gogh-textarea="contact"] { --rows-min: 5; --rows-max: 15; }
+textarea[data-gogh-textarea="long"] { --rows-min: 8; --rows-max: 20; }
+textarea[data-gogh-textarea="chat"] { --rows-min: 1; --rows-max: 6; }
+textarea[data-gogh-textarea] {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--space-3);
+  font: 400 1rem/1.5 var(--gogh-family);
+  color: var(--text-body);
+  background: var(--surface-input);
+  border: 1px solid var(--border-field);
+  border-radius: var(--radius-md);
+  --frame: calc(2 * var(--space-3) + 2px);
+  --available: var(--textarea-available, 100dvh);
+  min-height: min(var(--available), calc(var(--rows-min) * 1lh + var(--frame)));
+  max-height: min(var(--available), calc(var(--rows-max) * 1lh + var(--frame)));
+  field-sizing: content;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  resize: none;
+  transition-property: border-color;
+}
+@media (min-width: 1024px) {
+  textarea[data-gogh-textarea] { resize: vertical; }
+}

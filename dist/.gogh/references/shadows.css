@@ -1,0 +1,45 @@
+:root {
+  --light-shadow-none: none;
+  --dark-shadow-none: none;
+  --light-shadow-xs: 0 1px 2px rgb(0 0 0 / 4%);
+  --dark-shadow-xs: 0 1px 2px rgb(0 0 0 / 12%);
+  --light-shadow-sm: 0 2px 4px rgb(0 0 0 / 6%);
+  --dark-shadow-sm: 0 2px 4px rgb(0 0 0 / 16%);
+  --light-shadow-md: 0 4px 12px rgb(0 0 0 / 8%);
+  --dark-shadow-md: 0 4px 12px rgb(0 0 0 / 20%);
+  --light-shadow-lg: 0 8px 24px rgb(0 0 0 / 12%);
+  --dark-shadow-lg: 0 8px 24px rgb(0 0 0 / 24%);
+}
+:root[data-theme="light"] {
+  --shadow-none: var(--light-shadow-none);
+  --shadow-xs: var(--light-shadow-xs);
+  --shadow-sm: var(--light-shadow-sm);
+  --shadow-md: var(--light-shadow-md);
+  --shadow-lg: var(--light-shadow-lg);
+}
+:root[data-theme="dark"] {
+  --shadow-none: var(--dark-shadow-none);
+  --shadow-xs: var(--dark-shadow-xs);
+  --shadow-sm: var(--dark-shadow-sm);
+  --shadow-md: var(--dark-shadow-md);
+  --shadow-lg: var(--dark-shadow-lg);
+}
+[data-gogh-shadow="primary"] { box-shadow: var(--shadow-none); }
+[data-gogh-shadow="secondary"] { box-shadow: var(--shadow-none); }
+[data-gogh-shadow="ghost"] { box-shadow: var(--shadow-none); }
+[data-gogh-shadow="input"] { box-shadow: var(--shadow-none); }
+[data-gogh-shadow="select"] { box-shadow: var(--shadow-none); }
+[data-gogh-shadow="textarea"] { box-shadow: var(--shadow-none); }
+[data-gogh-shadow="card"] { box-shadow: var(--shadow-none); }
+[data-gogh-shadow="header"] { box-shadow: var(--shadow-none); }
+[data-gogh-shadow="sidebar"] { box-shadow: var(--shadow-none); }
+[data-gogh-shadow="table"] { box-shadow: var(--shadow-none); }
+[data-gogh-shadow="badge"] { box-shadow: var(--shadow-none); }
+[data-gogh-shadow="avatar"] { box-shadow: var(--shadow-none); }
+[data-gogh-shadow="tooltip"] { box-shadow: var(--shadow-sm); }
+[data-gogh-shadow="dropdown"] { box-shadow: var(--shadow-md); }
+[data-gogh-shadow="popover"] { box-shadow: var(--shadow-md); }
+[data-gogh-shadow="toast"] { box-shadow: var(--shadow-md); }
+[data-gogh-shadow="modal"] { box-shadow: var(--shadow-lg); }
+[data-gogh-shadow="drawer"] { box-shadow: var(--shadow-lg); }
+[data-gogh-shadow="sheet"] { box-shadow: var(--shadow-lg); }

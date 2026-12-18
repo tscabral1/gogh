@@ -1,0 +1,269 @@
+:root {
+  --gogh-avatar-24-presence: 8px;
+  --gogh-avatar-32-presence: 10px;
+  --gogh-avatar-36-presence: 10px;
+  --gogh-avatar-40-presence: 12px;
+  --gogh-avatar-48-presence: 12px;
+  --gogh-avatar-80-presence: 16px;
+  --gogh-avatar-96-presence: 18px;
+  --gogh-avatar-120-presence: 20px;
+  --gogh-avatar-24-initials: 10px;
+  --gogh-avatar-24-icon: 14px;
+  --gogh-avatar-32-initials: 12px;
+  --gogh-avatar-32-icon: 16px;
+  --gogh-avatar-36-initials: 14px;
+  --gogh-avatar-36-icon: 18px;
+  --gogh-avatar-40-initials: 14px;
+  --gogh-avatar-40-icon: 20px;
+  --gogh-avatar-48-initials: 16px;
+  --gogh-avatar-48-icon: 24px;
+  --gogh-avatar-80-initials: 28px;
+  --gogh-avatar-80-icon: 40px;
+  --gogh-avatar-96-initials: 32px;
+  --gogh-avatar-96-icon: 48px;
+  --gogh-avatar-120-initials: 40px;
+  --gogh-avatar-120-icon: 60px;
+  --gogh-mobile-avatar-dense: 24px;
+  --gogh-tablet-avatar-dense: 24px;
+  --gogh-desktop-avatar-dense: 24px;
+  --gogh-mobile-avatar-comment: 32px;
+  --gogh-tablet-avatar-comment: 32px;
+  --gogh-desktop-avatar-comment: 32px;
+  --gogh-mobile-avatar-nav: 32px;
+  --gogh-tablet-avatar-nav: 36px;
+  --gogh-desktop-avatar-nav: 36px;
+  --gogh-mobile-avatar-list: 40px;
+  --gogh-tablet-avatar-list: 40px;
+  --gogh-desktop-avatar-list: 40px;
+  --gogh-mobile-avatar-card: 48px;
+  --gogh-tablet-avatar-card: 48px;
+  --gogh-desktop-avatar-card: 48px;
+  --gogh-mobile-avatar-profile: 80px;
+  --gogh-tablet-avatar-profile: 96px;
+  --gogh-desktop-avatar-profile: 96px;
+  --gogh-mobile-avatar-edit: 96px;
+  --gogh-tablet-avatar-edit: 120px;
+  --gogh-desktop-avatar-edit: 120px;
+}
+[data-gogh-person="dense"] { --presence-size: var(--gogh-avatar-dense-presence); }
+[data-gogh-avatar="dense"] {
+  --avatar-size: var(--gogh-avatar-dense);
+  --avatar-initials: var(--gogh-avatar-dense-initials);
+  --avatar-icon: var(--gogh-avatar-dense-icon);
+}
+[data-gogh-person="comment"] { --presence-size: var(--gogh-avatar-comment-presence); }
+[data-gogh-avatar="comment"] {
+  --avatar-size: var(--gogh-avatar-comment);
+  --avatar-initials: var(--gogh-avatar-comment-initials);
+  --avatar-icon: var(--gogh-avatar-comment-icon);
+}
+[data-gogh-person="nav"] { --presence-size: var(--gogh-avatar-nav-presence); }
+[data-gogh-avatar="nav"] {
+  --avatar-size: var(--gogh-avatar-nav);
+  --avatar-initials: var(--gogh-avatar-nav-initials);
+  --avatar-icon: var(--gogh-avatar-nav-icon);
+}
+[data-gogh-person="list"] { --presence-size: var(--gogh-avatar-list-presence); }
+[data-gogh-avatar="list"] {
+  --avatar-size: var(--gogh-avatar-list);
+  --avatar-initials: var(--gogh-avatar-list-initials);
+  --avatar-icon: var(--gogh-avatar-list-icon);
+}
+[data-gogh-person="card"] { --presence-size: var(--gogh-avatar-card-presence); }
+[data-gogh-avatar="card"] {
+  --avatar-size: var(--gogh-avatar-card);
+  --avatar-initials: var(--gogh-avatar-card-initials);
+  --avatar-icon: var(--gogh-avatar-card-icon);
+}
+[data-gogh-person="profile"] { --presence-size: var(--gogh-avatar-profile-presence); }
+[data-gogh-avatar="profile"] {
+  --avatar-size: var(--gogh-avatar-profile);
+  --avatar-initials: var(--gogh-avatar-profile-initials);
+  --avatar-icon: var(--gogh-avatar-profile-icon);
+}
+[data-gogh-person="edit"] { --presence-size: var(--gogh-avatar-edit-presence); }
+[data-gogh-avatar="edit"] {
+  --avatar-size: var(--gogh-avatar-edit);
+  --avatar-initials: var(--gogh-avatar-edit-initials);
+  --avatar-icon: var(--gogh-avatar-edit-icon);
+}
+[data-gogh-avatar] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  color: var(--text-body);
+  background: var(--surface-secondary);
+  font-family: var(--gogh-family);
+  font-size: var(--avatar-initials);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: normal;
+  text-shadow: none;
+  -webkit-text-stroke-width: 0;
+  border: none;
+  box-shadow: none;
+}
+[data-gogh-avatar] [data-avatar-user] {
+  width: var(--avatar-icon);
+  height: var(--avatar-icon);
+  color: var(--text-secondary);
+}
+[data-gogh-avatar][data-organization] { border-radius: var(--radius-md); }
+[data-gogh-person] { display: inline-grid; position: relative; vertical-align: middle; }
+[data-gogh-person="group"] { --presence-size: var(--gogh-avatar-32-presence); }
+[data-gogh-person] > [data-presence] {
+  display: none;
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  box-sizing: content-box;
+  width: var(--presence-size);
+  height: var(--presence-size);
+  border: 2px solid var(--presence-surface);
+  border-radius: 50%;
+  background: var(--presence-surface);
+  pointer-events: none;
+}
+[data-gogh-person] > [data-presence]:is([data-presence="online"],[data-presence="away"],[data-presence="busy"],[data-presence="offline"]) {
+  display: grid;
+  place-items: center;
+}
+[data-gogh-avatar-group="info"]:not([data-show-presence]) [data-gogh-person] > [data-presence] { display: none; }
+[data-gogh-person] > :is([data-presence="online"],[data-presence="offline"])::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+[data-gogh-person] > [data-presence="online"]::before { background: var(--status-success-foreground); }
+[data-gogh-person] > [data-presence="offline"]::before { border: 1px solid var(--status-neutral-foreground); }
+[data-gogh-person] > [data-presence="away"] { color: var(--status-warning-foreground); }
+[data-gogh-person] > [data-presence="busy"] { color: var(--status-error-foreground); }
+[data-gogh-person] > [data-presence] > svg { width: 100%; height: 100%; }
+[data-gogh-avatar] > img { width: 100%; height: 100%; object-fit: cover; }
+[data-gogh-avatar="group"] {
+  --avatar-size: 32px;
+  --avatar-initials: var(--gogh-avatar-32-initials);
+  --avatar-icon: var(--gogh-avatar-32-icon);
+}
+[data-gogh-avatar-group] {
+  display: inline-flex;
+  align-items: center;
+}
+[data-gogh-avatar-group="info"] > [data-gogh-avatar="group"]:not(:only-child) {
+  box-sizing: border-box;
+  border: 2px solid var(--avatar-group-surface);
+}
+[data-gogh-avatar-group="info"] > [data-gogh-avatar="group"] + [data-gogh-avatar="group"] {
+  margin-inline-start: -8px;
+}
+[data-gogh-avatar-group="actions"] {
+  flex-wrap: wrap;
+}
+[data-gogh-avatar-group="actions"] > .gogh-target {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+:root {
+  --gogh-avatar-dense: var(--gogh-mobile-avatar-dense);
+  --gogh-avatar-dense-initials: var(--gogh-avatar-24-initials);
+  --gogh-avatar-dense-icon: var(--gogh-avatar-24-icon);
+  --gogh-avatar-dense-presence: var(--gogh-avatar-24-presence);
+  --gogh-avatar-comment: var(--gogh-mobile-avatar-comment);
+  --gogh-avatar-comment-initials: var(--gogh-avatar-32-initials);
+  --gogh-avatar-comment-icon: var(--gogh-avatar-32-icon);
+  --gogh-avatar-comment-presence: var(--gogh-avatar-32-presence);
+  --gogh-avatar-nav: var(--gogh-mobile-avatar-nav);
+  --gogh-avatar-nav-initials: var(--gogh-avatar-32-initials);
+  --gogh-avatar-nav-icon: var(--gogh-avatar-32-icon);
+  --gogh-avatar-nav-presence: var(--gogh-avatar-32-presence);
+  --gogh-avatar-list: var(--gogh-mobile-avatar-list);
+  --gogh-avatar-list-initials: var(--gogh-avatar-40-initials);
+  --gogh-avatar-list-icon: var(--gogh-avatar-40-icon);
+  --gogh-avatar-list-presence: var(--gogh-avatar-40-presence);
+  --gogh-avatar-card: var(--gogh-mobile-avatar-card);
+  --gogh-avatar-card-initials: var(--gogh-avatar-48-initials);
+  --gogh-avatar-card-icon: var(--gogh-avatar-48-icon);
+  --gogh-avatar-card-presence: var(--gogh-avatar-48-presence);
+  --gogh-avatar-profile: var(--gogh-mobile-avatar-profile);
+  --gogh-avatar-profile-initials: var(--gogh-avatar-80-initials);
+  --gogh-avatar-profile-icon: var(--gogh-avatar-80-icon);
+  --gogh-avatar-profile-presence: var(--gogh-avatar-80-presence);
+  --gogh-avatar-edit: var(--gogh-mobile-avatar-edit);
+  --gogh-avatar-edit-initials: var(--gogh-avatar-96-initials);
+  --gogh-avatar-edit-icon: var(--gogh-avatar-96-icon);
+  --gogh-avatar-edit-presence: var(--gogh-avatar-96-presence);
+}
+@media (min-width: 768px) {
+:root {
+  --gogh-avatar-dense: var(--gogh-tablet-avatar-dense);
+  --gogh-avatar-dense-initials: var(--gogh-avatar-24-initials);
+  --gogh-avatar-dense-icon: var(--gogh-avatar-24-icon);
+  --gogh-avatar-dense-presence: var(--gogh-avatar-24-presence);
+  --gogh-avatar-comment: var(--gogh-tablet-avatar-comment);
+  --gogh-avatar-comment-initials: var(--gogh-avatar-32-initials);
+  --gogh-avatar-comment-icon: var(--gogh-avatar-32-icon);
+  --gogh-avatar-comment-presence: var(--gogh-avatar-32-presence);
+  --gogh-avatar-nav: var(--gogh-tablet-avatar-nav);
+  --gogh-avatar-nav-initials: var(--gogh-avatar-36-initials);
+  --gogh-avatar-nav-icon: var(--gogh-avatar-36-icon);
+  --gogh-avatar-nav-presence: var(--gogh-avatar-36-presence);
+  --gogh-avatar-list: var(--gogh-tablet-avatar-list);
+  --gogh-avatar-list-initials: var(--gogh-avatar-40-initials);
+  --gogh-avatar-list-icon: var(--gogh-avatar-40-icon);
+  --gogh-avatar-list-presence: var(--gogh-avatar-40-presence);
+  --gogh-avatar-card: var(--gogh-tablet-avatar-card);
+  --gogh-avatar-card-initials: var(--gogh-avatar-48-initials);
+  --gogh-avatar-card-icon: var(--gogh-avatar-48-icon);
+  --gogh-avatar-card-presence: var(--gogh-avatar-48-presence);
+  --gogh-avatar-profile: var(--gogh-tablet-avatar-profile);
+  --gogh-avatar-profile-initials: var(--gogh-avatar-96-initials);
+  --gogh-avatar-profile-icon: var(--gogh-avatar-96-icon);
+  --gogh-avatar-profile-presence: var(--gogh-avatar-96-presence);
+  --gogh-avatar-edit: var(--gogh-tablet-avatar-edit);
+  --gogh-avatar-edit-initials: var(--gogh-avatar-120-initials);
+  --gogh-avatar-edit-icon: var(--gogh-avatar-120-icon);
+  --gogh-avatar-edit-presence: var(--gogh-avatar-120-presence);
+}
+}
+@media (min-width: 1024px) {
+:root {
+  --gogh-avatar-dense: var(--gogh-desktop-avatar-dense);
+  --gogh-avatar-dense-initials: var(--gogh-avatar-24-initials);
+  --gogh-avatar-dense-icon: var(--gogh-avatar-24-icon);
+  --gogh-avatar-dense-presence: var(--gogh-avatar-24-presence);
+  --gogh-avatar-comment: var(--gogh-desktop-avatar-comment);
+  --gogh-avatar-comment-initials: var(--gogh-avatar-32-initials);
+  --gogh-avatar-comment-icon: var(--gogh-avatar-32-icon);
+  --gogh-avatar-comment-presence: var(--gogh-avatar-32-presence);
+  --gogh-avatar-nav: var(--gogh-desktop-avatar-nav);
+  --gogh-avatar-nav-initials: var(--gogh-avatar-36-initials);
+  --gogh-avatar-nav-icon: var(--gogh-avatar-36-icon);
+  --gogh-avatar-nav-presence: var(--gogh-avatar-36-presence);
+  --gogh-avatar-list: var(--gogh-desktop-avatar-list);
+  --gogh-avatar-list-initials: var(--gogh-avatar-40-initials);
+  --gogh-avatar-list-icon: var(--gogh-avatar-40-icon);
+  --gogh-avatar-list-presence: var(--gogh-avatar-40-presence);
+  --gogh-avatar-card: var(--gogh-desktop-avatar-card);
+  --gogh-avatar-card-initials: var(--gogh-avatar-48-initials);
+  --gogh-avatar-card-icon: var(--gogh-avatar-48-icon);
+  --gogh-avatar-card-presence: var(--gogh-avatar-48-presence);
+  --gogh-avatar-profile: var(--gogh-desktop-avatar-profile);
+  --gogh-avatar-profile-initials: var(--gogh-avatar-96-initials);
+  --gogh-avatar-profile-icon: var(--gogh-avatar-96-icon);
+  --gogh-avatar-profile-presence: var(--gogh-avatar-96-presence);
+  --gogh-avatar-edit: var(--gogh-desktop-avatar-edit);
+  --gogh-avatar-edit-initials: var(--gogh-avatar-120-initials);
+  --gogh-avatar-edit-icon: var(--gogh-avatar-120-icon);
+  --gogh-avatar-edit-presence: var(--gogh-avatar-120-presence);
+}
+}

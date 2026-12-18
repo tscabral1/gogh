@@ -1,0 +1,11 @@
+{
+  "motion-instant": "0ms",
+  "motion-fast": "100ms",
+  "motion-normal": "150ms",
+  "motion-medium": "200ms",
+  "motion-slow": "250ms",
+  "ease-color": "linear",
+  "ease-enter": "ease-out",
+  "ease-exit": "ease-in",
+  "ease-state": "ease-in-out"
+}

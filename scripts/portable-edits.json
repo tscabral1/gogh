@@ -1,0 +1,85 @@
+{
+  "project": {
+    "Save decisions in `.gogh/project/config.md` under the current project root, even when the skill is installed globally. Update the file after each answer. Keep unrelated decisions intact. Never include project settings in a distribution. If you cannot write the file, say so and provide the updated Markdown for reuse in another session.": "Keep the project record in Markdown. Update it after each answer and preserve unrelated decisions. Never distribute private settings. Without write access, return the updated record marked unsaved for the next session."
+  },
+  "avatars": {
+    "Use these patterns unless you choose to do so explicitly. Register exceptions in the approved scope. Visual measures follow [mobile-first breakpoints](profiles.md).": "Use mobile-first dimensions. Preserve privacy and the approved scope of exceptions."
+  },
+  "badges": {
+    "Apply the following patterns to all widths, unless the user explicitly chooses otherwise. Register the exception only in the requested scope.": "Apply these defaults at all widths."
+  },
+  "borders": {
+    "Apply these rules to all widths and profiles, unless explicitly instructed otherwise. Limit each exception to the requested scope. If the choice creates barriers, follow [informed exception](accessibility.md).": "Apply these defaults across profiles and widths. Follow the informed exception process for accessibility barriers."
+  },
+  "confirmations": {
+    "Use these patterns at all widths and profiles. An explicit user instruction can replace a default. Record only [exception requested](restrictions.md) and maintain the other rules. These guidelines describe the behavior of the project interface.": "Choose confirmation behavior for the product interface at every width and in every profile."
+  },
+  "dates": {
+    "Apply to all profiles and widths, unless explicitly selected otherwise. Register exceptions in the approved scope. Confirm the purpose and regional configuration if there is no data required. Do not deduce the project language by the language of the conversation.": "Confirm missing purpose and locale details. Never infer the product locale from the chat language.",
+    "Unless the user explicitly chooses otherwise, follow the three tables. Differentiate one hour of the day, an interval between two times and an elapsed duration.": "Distinguish a time of day, a time range, and an elapsed duration using the three tables."
+  },
+  "empty-states": {
+    "These standards are valid in all modes, profiles and widths. An explicit user instruction replaces only the rule indicated in the requested scope. Record the [exception](restrictions.md) without asking for redundant confirmation.": "Use these defaults across profiles and widths. Honor only scoped exceptions."
+  },
+  "errors": {
+    "Use these patterns in all profiles and widths, unless explicitly instructed otherwise. Record the [exception](restrictions.md) only in the requested scope without requesting further confirmation.": "Use these defaults across profiles and widths. Honor only scoped exceptions."
+  },
+  "loading": {
+    "Apply these rules to all profiles and widths, unless explicitly instructed otherwise by the user. Record only the requested exception, respecting the scope and without requesting duplicate approval.": "Use these defaults across profiles and widths. Honor only scoped exceptions."
+  },
+  "motion": {
+    "See [effect restrictions](restrictions.md) before animating. Apply these patterns unless explicitly instructed otherwise. Register the exception by area, component, state and parameter in the local configuration. For example, asking 300ms at the input of a modal only changes the duration of that input. It does not allow you to change output, curve or other dialogs.": "Check effect restrictions first. Record exceptions by area, component, state, and property. A 300ms modal entrance changes only that entrance duration."
+  },
+  "navigation": {
+    "Use [profile approved for this area](profiles.md) and mobile-first breakpoints. Apply these rules unless explicitly instructed otherwise. Register the exception only in the requested scope without further confirmation. If there is no applicable profile or explicit choice, ask which navigation pattern to use.": "Use the approved area profile and mobile-first breakpoints. If neither the profile nor the user specifies a navigation pattern, ask."
+  },
+  "notifications": {
+    "Apply these patterns to all profiles, unless explicitly instructed otherwise by the user. Record the [exception](restrictions.md) in the requested scope without repeating the question. Only confirm success after the actual completion of the operation. In case of failure, follow [error policy](errors.md).": "Confirm success only after completion. Follow the error rules on failure."
+  },
+  "shadows": {
+    "Use the patterns below at all widths and profiles. An explicit user request replaces only the rule specified in the requested scope. Record the [exception](restrictions.md) without requesting redundant authorization. [informed exception of accessibility](accessibility.md) has priority when there is a barrier.": "Apply the elevation defaults at every width. Accessibility safeguards take priority over approved style exceptions."
+  },
+  "surfaces": {
+    "Use the [mobile-first breakpoints](profiles.md). Apply the following standards unless explicitly instructed otherwise. Record the [exception](restrictions.md) only in the requested scope. Do not arbitrarily choose the size of the modal or drawer if the required variant is still undefined.": "Use mobile-first breakpoints. Ask which modal or drawer size to use if the required variant is unknown.",
+    "Unless you choose otherwise, apply the four tables. Prioritize a short text that adds useful information. Avoid redundant or indiscriminate tooltips.": "Use brief tooltips only when they add information. Apply the four tables below.",
+    "Unless the user explicitly chooses otherwise, follow the tables below. The first identifies the component by the task. On the phone, preserve the adaptations to bottom sheet specified at the beginning of this document. Also preserve the specific rules of [calendars](dates.md), [selectors and suggestions](controls.md).": "Choose by task first. Keep the mobile bottom sheet adaptations and the specific calendar, selector, and suggestion rules."
+  },
+  "upload": {
+    "Follow the patterns below, unless explicitly chosen otherwise. Register the exception only in the requested scope. Preserve [accessibility](accessibility.md).": "Preserve accessibility when applying upload defaults or scoped exceptions."
+  },
+  "charts": {
+    "Use the [chart library selection order](preferences.md) — explicit choice, established project library, then Chart.js. Follow these rules unless the user requests an [explicit exception](restrictions.md) in the requested scope. In customization, confirm the choices still open. Preserve the [accessibility](accessibility.md) requirements.": "Choose the chart library in order of priority — explicit user choice, established project library, then Chart.js. In custom mode, ask about unresolved choices. Preserve accessibility.",
+    "3. In the modular distribution, scripts/chart-line.mjs exemplifies Chart.js line options. Apply the opening options to the chart creation. Preserve the project's motion rules in the updates. Use the color tokens set out above.": "3. Set line options when creating the chart. Preserve approved colors and motion rules on updates.",
+    "3. In Chart.js, use Numeric borderRadius 4 and borderSkipped equals start. Use maxBarThickness without forcing fixed thickness. Recalculate the limits by resizing. The modular scripts/chart-bar.mjs example receives the screen width in CSS pixels, the number of categories and the grouping, stacking, ranking and long labels options.": "3. In Chart.js, set borderRadius to 4 and borderSkipped to \"start\". Use maxBarThickness without forcing a fixed width. Recalculate limits on resize using CSS pixels, category count, grouping, stacking, ranking, and label length."
+  },
+  "tables": {
+    "Use the first matching rule unless the user [explicitly requests an exception](restrictions.md). In customization, ask for the style if it is still open. Do not add a card just to accommodate a table.": "Use the first matching rule. In custom mode, ask about any unresolved style. Never add a card solely to frame a table.",
+    "5. Multiple sorting requires explicit choice. Modular scripts/table-sort.mjs example covers simple sorting.": "5. Enable multi-column sorting only on explicit request.",
+    "Unless explicitly instructed otherwise, use one column at a time. Preserve filters, records selected by ID and the reference order received. Do not change the original list.": "Sort one column at a time. Preserve filters, selected IDs, and the original order. Never mutate the source list.",
+    "Apply the following standards unless explicitly selected otherwise. Do not include non-functional selection.": "Include selection only when it serves a real action."
+  },
+  "tailwind": {
+    "3. In Tailwind v4, import Tailwind once. Use the modular tailwind.css bridge or the equivalent mappings below. Use @theme inline when referencing existing CSS variables. In v3, extend the local theme with equivalent CSS variable references and use the existing content paths and dark-mode selector. Do not mix v3 directives and v4 syntax.": "3. In Tailwind v4, import Tailwind once and map existing variables with @theme inline. In v3, extend the local theme with equivalent variables and preserve content paths and the dark-mode selector. Keep version-specific syntax separate.",
+    "For the modular v4 bridge, import Tailwind and the applicable Gogh styles before tailwind.css. The bridge uses typography.css, neutral.css, primary.css, surface-colors.css, text-colors.css, borders.css, radius.css, and shadows.css. Include the project’s approved font and theme setup. Merge existing shadcn aliases in one place. Keep a project's working theme selector if it differs from Gogh's default.": "Define approved typography, palette, primary, surface, text, border, radius, and shadow tokens before mapping utilities. Include the approved font and theme setup. Merge shadcn aliases in one place and preserve the working theme selector."
+  },
+  "tokens": {
+    "1. Reuse the existing token source. If none exists, store approved values in `project/tokens.json` inside the local skill folder. Use a flat JSON object with lowercase, hyphenated keys and string values including units.": "1. Reuse the project token source. If none exists, provide a flat JSON object with lowercase, hyphenated keys and string values including units.",
+    "2. Record each token's role, scope, and source in `project/config.md`. Use separate tokens where roles, themes, areas, or states differ.": "2. Record each token's role, scope, and source in the project record. Distinguish themes, areas, and states."
+  },
+  "controls": {
+    "Apply to all themes and widths, except [explicit exception](restrictions.md). Preserve typography, dimensions, corner radii, interaction states and approved touch targets.": "Preserve approved typography, dimensions, radii, states, and targets across themes and widths.",
+    "Unless the user explicitly chooses otherwise, start with the mobile layout and use the tablet and desktop column from 768px. In horizontal streams, start and end follow the reading direction. In left-to-right layouts, start is left and end is right. In RTL, mirror the horizontal layout and preserve the vertical order.": "Use the mobile layout below 768px and the tablet/desktop column from 768px. Follow reading direction. Mirror horizontal order in RTL and keep vertical order unchanged.",
+    "Use for direct access to related tools. Apply these rules unless the user requests an [explicit exception](restrictions.md). Use Toolbar semantics only with at least three related controls. For one or two actions, keep common buttons.": "Use a toolbar for quick access to at least three related controls. For one or two actions, use ordinary buttons.",
+    "Except for explicit exception, use the tokens below with Neutral in all variants, including destructive. Keep 100% opacity on the button and content.": "With Neutral, use the tokens below for every variant, including destructive buttons. Keep button and content opacity at 100%.",
+    "Use these rules for tools and display modes, save [explicit exception](restrictions.md). For form data, follow the selection tables below.": "Use toggles for tools and display modes. For form values, use the selection tables.",
+    "Unless you choose the user explicitly, apply the first line compatible with the corresponding table. Prioritize official accessible components of shadcn/ui and the approved base. Preserve labels, keyboard navigation, touch targets and behaviors defined for each control.": "Use the first matching row. Prefer accessible shadcn/ui components on the approved base. Preserve labels, keyboard behavior, touch targets, and control-specific interactions.",
+    "Unless explicitly chosen otherwise, use the shadcn/ui accessible Select with the approved base. Avoid the operating system selector when the custom alternative is accessible. If there is a barrier, follow [informed exception](accessibility.md). The list belongs to the field at all widths.": "Prefer accessible shadcn/ui Select on the approved base over the system picker. Follow the informed exception process for barriers. Keep the list attached to the field at every width.",
+    "Unless the user explicitly chooses otherwise, keep the floating label with clipping and show the selections in a line of chips. Use the space available after booking the search, opening and cleaning of the field when applicable. Limits are maximum, not mandatory quantities.": "Use a notched floating label and one row of chips. Reserve room for search, opening, and clearing as applicable. Show only as many chips as fit within the limits.",
+    "Use these rules on all profiles, unless you choose explicitly otherwise. For these controls, the specific measures of the indicator, label and range prevail over generic icon rules, labels and density.": "Component-specific indicator, label, and gap sizes override generic icon, label, and density rules.",
+    "Unless explicitly chosen otherwise, identify the control function and apply the corresponding line. Keep a name accessible in all states.": "Match the control’s function to the table. Keep an accessible name in every state.",
+    "In bordered text fields, use the behavior of Google's outlined fields, unless the user explicitly chooses otherwise. Keep the typography, colors, corner radii and dimensions of Gogh. The reference defines the label behavior.": "For bordered text fields, follow Google’s outlined label behavior only. Keep Gogh typography, colors, radii, and dimensions.",
+    "Use these patterns unless explicitly instructed otherwise. Independent search keeps persistent accessible name even with hidden placeholder. For icons, use the approved library in the project. The names below are from Lucide.": "Keep standalone search named when the placeholder disappears. Use the approved icon library. The examples use Lucide.",
+    "Unless the user explicitly chooses otherwise, use the table from the smallest width. Tablet starts at 768px and desktop at 1024px.": "Start mobile-first. Switch to tablet at 768px and desktop at 1024px.",
+    "Unless the user explicitly chooses otherwise, use the purpose of the field at all widths. If no line applies, ask for the initial and maximum heights in lines.": "Match the field purpose at every width. If no row applies, ask for initial and maximum line counts."
+  }
+}

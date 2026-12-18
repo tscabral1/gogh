@@ -1,0 +1,45 @@
+[data-gogh-toolbar], [data-gogh-tools], [data-gogh-tool] > span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+[data-gogh-toolbar] {
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  background: inherit;
+  border: 0;
+  border-bottom: 1px solid var(--border-default);
+  box-shadow: none;
+}
+[data-gogh-tools] { position: relative; }
+[data-gogh-tools] + [data-gogh-tools][data-divider]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--space-2));
+  width: 1px;
+  height: 20px;
+  background: var(--border-default);
+}
+[data-gogh-tool] {
+  display: grid;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-body);
+  font-family: var(--gogh-family);
+  font-size: .875rem;
+  font-weight: 500;
+}
+[data-gogh-tool], [data-gogh-tool] > span { border-radius: var(--radius-sm); }
+[data-gogh-tool] > span {
+  justify-content: center;
+  min-height: var(--gogh-size-button);
+}
+[data-gogh-tool] > span > svg { width: 16px; height: 16px; flex: none; }
+[data-gogh-tool][data-icon-only] > span > svg { width: 20px; height: 20px; }
+[data-gogh-tool][aria-pressed="true"] > span {
+  background: var(--surface-selected);
+  outline: 1px solid currentColor;
+  outline-offset: -1px;
+}

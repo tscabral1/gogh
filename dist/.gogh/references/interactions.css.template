@@ -1,0 +1,68 @@
+
+:root[data-theme="light"] {
+  --button-disabled-bg: var(--neutral-50);
+  --button-disabled-fg: var(--light-text-disabled);
+}
+:root[data-theme="dark"] {
+  --button-disabled-bg: var(--neutral-800);
+  --button-disabled-fg: var(--dark-text-disabled);
+}
+[data-gogh-variant]:is(:disabled, [aria-disabled="true"]) {
+  background: var(--button-disabled-bg);
+  color: var(--button-disabled-fg);
+  border-color: var(--border-disabled);
+  cursor: not-allowed;
+  pointer-events: auto;
+  opacity: 1;
+  transition: none;
+  animation: none;
+}
+[data-gogh-variant]:is(:disabled, [aria-disabled="true"]):is([data-gogh-variant="ghost"], [data-gogh-variant="link"]) {
+  background: transparent;
+  color: var(--text-disabled);
+}
+[data-gogh-variant]:is(:disabled, [aria-disabled="true"]) :is(svg, span) {
+  color: inherit;
+  opacity: 1;
+}
+[data-gogh-control="destructive"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]) {
+  background-color: var(--status-destructive);
+  color: var(--status-destructive-foreground);
+  --gogh-hover-bg: var(--status-destructive-hover);
+  --gogh-active: var(--status-destructive-active);
+  box-shadow: none;
+}
+[data-gogh-control="primary"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]),
+[data-gogh-control="destructive"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]),
+[data-gogh-control="secondary"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]),
+[data-gogh-control="ghost"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]),
+[data-gogh-control="link"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]),
+[data-gogh-control="card"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]),
+[data-gogh-control="row"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]),
+[data-gogh-control="menu"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]),
+[data-gogh-control="icon"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]) { cursor: pointer; }
+[data-gogh-control]:is(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]) { cursor: not-allowed; }
+@media (hover: hover) {
+  [data-gogh-control="primary"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]) { transition-property: background-color; transition-duration: var(--gogh-motion-fast); transition-timing-function: var(--ease-color); }
+  [data-gogh-control="destructive"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]) { transition-property: background-color; transition-duration: var(--gogh-motion-fast); transition-timing-function: var(--ease-color); }
+  [data-gogh-control="secondary"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]) { transition-property: background-color, border-color; transition-duration: var(--gogh-motion-fast); transition-timing-function: var(--ease-color); }
+  [data-gogh-control="ghost"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]) { transition-property: background-color; transition-duration: var(--gogh-motion-fast); transition-timing-function: var(--ease-color); }
+  [data-gogh-control="card"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]) { transition-property: border-color; transition-duration: var(--gogh-motion-fast); transition-timing-function: var(--ease-color); }
+  [data-gogh-control="row"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]) { transition-property: background-color; transition-duration: var(--gogh-motion-fast); transition-timing-function: var(--ease-color); }
+  [data-gogh-control="menu"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]) { transition-property: background-color; transition-duration: var(--gogh-motion-fast); transition-timing-function: var(--ease-color); }
+  [data-gogh-control="icon"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]) { transition-property: color; transition-duration: var(--gogh-motion-fast); transition-timing-function: var(--ease-color); }
+  [data-gogh-control="input"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]) { transition-property: border-color; transition-duration: var(--gogh-motion-fast); transition-timing-function: var(--ease-color); }
+  [data-gogh-control="primary"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):hover { background-color: var(--gogh-hover-bg); }
+  [data-gogh-control="destructive"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):hover { background-color: var(--gogh-hover-bg); }
+  [data-gogh-control="secondary"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):hover { background-color: var(--gogh-hover-bg); border-color: var(--gogh-hover-border); }
+  [data-gogh-control="ghost"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):hover { background-color: var(--gogh-hover-bg); }
+  [data-gogh-control="link"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):hover { text-decoration-line: underline; }
+  [data-gogh-control="card"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):hover { border-color: var(--gogh-hover-border); }
+  [data-gogh-control="row"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):hover { background-color: var(--gogh-hover-bg); }
+  [data-gogh-control="menu"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):hover { background-color: var(--gogh-hover-bg); }
+  [data-gogh-control="icon"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):hover { color: var(--gogh-hover-color); }
+  [data-gogh-control="input"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):hover { border-color: var(--gogh-hover-border); }
+}
+[data-gogh-control][data-gogh-active="bg"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):active { background-color: var(--gogh-active); transition-duration: 0s; }
+[data-gogh-control][data-gogh-active="border"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):active { border-color: var(--gogh-active); transition-duration: 0s; }
+[data-gogh-control][data-gogh-active="color"]:not(:disabled, [aria-disabled="true"], [data-gogh-control="disabled"]):active { color: var(--gogh-active); transition-duration: 0s; }

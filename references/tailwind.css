@@ -1,0 +1,23 @@
+/* Tailwind v4. Import once after Tailwind and the project's Gogh token stylesheets. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@theme inline {
+  --font-sans: var(--gogh-family);
+  --color-background: var(--surface-page);
+  --color-foreground: var(--text-body);
+  --color-card: var(--surface-card);
+  --color-card-foreground: var(--text-body);
+  --color-popover: var(--surface-dropdown);
+  --color-popover-foreground: var(--text-body);
+  --color-muted: var(--surface-secondary);
+  --color-muted-foreground: var(--text-secondary);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border-default);
+  --color-input: var(--border-field);
+  --color-ring: var(--color-focus);
+  --color-gogh-hover: var(--surface-hover);
+  --color-gogh-selected: var(--surface-selected);
+  --radius-gogh-control: var(--radius-md);
+  --radius-gogh-panel: var(--radius-lg);
+  --shadow-gogh-overlay: var(--shadow-md);
+}

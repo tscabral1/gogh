@@ -1,0 +1,43 @@
+:root[data-theme="light"] {
+  --tooltip-bg: var(--neutral-900);
+  --tooltip-text: var(--neutral-50);
+}
+:root[data-theme="dark"] {
+  --tooltip-bg: var(--neutral-50);
+  --tooltip-text: var(--neutral-900);
+}
+[data-gogh-tooltip] {
+  --tooltip-gap: 8px;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(var(--gogh-width-tooltip), 100vw);
+  padding: var(--space-1) var(--space-2);
+  font: 500 .75rem/1.5 var(--gogh-family);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  animation: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--gogh-motion-normal) var(--ease-color),
+    visibility 0s var(--gogh-motion-normal);
+}
+[data-gogh-tooltip][data-open] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+[data-gogh-tooltip]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: var(--tooltip-gap);
+}
+[data-gogh-tooltip][data-side="top"]::before { top: 100%; }
+[data-gogh-tooltip][data-side="bottom"]::before { bottom: 100%; }

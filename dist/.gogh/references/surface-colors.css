@@ -1,0 +1,51 @@
+:root {
+  --white: #FFFFFF;
+  --light-surface-page: var(--neutral-50);
+  --dark-surface-page: var(--neutral-950);
+  --light-surface-card: var(--white);
+  --dark-surface-card: var(--neutral-900);
+  --light-surface-header: var(--white);
+  --dark-surface-header: var(--neutral-900);
+  --light-surface-sidebar: var(--white);
+  --dark-surface-sidebar: var(--neutral-900);
+  --light-surface-modal: var(--white);
+  --dark-surface-modal: var(--neutral-900);
+  --light-surface-dropdown: var(--white);
+  --dark-surface-dropdown: var(--neutral-900);
+  --light-surface-input: var(--white);
+  --dark-surface-input: var(--neutral-900);
+  --light-surface-secondary: var(--neutral-100);
+  --dark-surface-secondary: var(--neutral-800);
+  --light-surface-tertiary: var(--neutral-200);
+  --dark-surface-tertiary: var(--neutral-700);
+  --light-surface-hover: var(--neutral-100);
+  --dark-surface-hover: var(--neutral-800);
+  --light-surface-selected: var(--neutral-200);
+  --dark-surface-selected: var(--neutral-700);
+}
+:root[data-theme="light"] {
+  --surface-page: var(--light-surface-page);
+  --surface-card: var(--light-surface-card);
+  --surface-header: var(--light-surface-header);
+  --surface-sidebar: var(--light-surface-sidebar);
+  --surface-modal: var(--light-surface-modal);
+  --surface-dropdown: var(--light-surface-dropdown);
+  --surface-input: var(--light-surface-input);
+  --surface-secondary: var(--light-surface-secondary);
+  --surface-tertiary: var(--light-surface-tertiary);
+  --surface-hover: var(--light-surface-hover);
+  --surface-selected: var(--light-surface-selected);
+}
+:root[data-theme="dark"] {
+  --surface-page: var(--dark-surface-page);
+  --surface-card: var(--dark-surface-card);
+  --surface-header: var(--dark-surface-header);
+  --surface-sidebar: var(--dark-surface-sidebar);
+  --surface-modal: var(--dark-surface-modal);
+  --surface-dropdown: var(--dark-surface-dropdown);
+  --surface-input: var(--dark-surface-input);
+  --surface-secondary: var(--dark-surface-secondary);
+  --surface-tertiary: var(--dark-surface-tertiary);
+  --surface-hover: var(--dark-surface-hover);
+  --surface-selected: var(--dark-surface-selected);
+}

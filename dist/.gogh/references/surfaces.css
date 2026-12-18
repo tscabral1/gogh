@@ -1,0 +1,40 @@
+:root {
+  --gogh-width-dialog: 400px;
+  --gogh-width-modal-sm: 480px;
+  --gogh-width-modal-md: 640px;
+  --gogh-width-modal-lg: 800px;
+  --gogh-width-modal-xl: 960px;
+  --gogh-width-drawer: 400px;
+  --gogh-width-drawer-lg: 560px;
+  --gogh-width-popover: 320px;
+  --gogh-width-tooltip: 280px;
+  --gogh-dialog-gutter: 16px;
+  --gogh-modal-height: 85dvh;
+  --gogh-sheet-width: 100%;
+  --gogh-sheet-height: 90dvh;
+}
+[data-gogh-surface="dialog"] { box-sizing: border-box; max-width: min(100%, var(--gogh-width-dialog)); }
+[data-gogh-surface="modal-sm"] { box-sizing: border-box; max-width: min(100%, var(--gogh-width-modal-sm)); }
+[data-gogh-surface="modal-md"] { box-sizing: border-box; max-width: min(100%, var(--gogh-width-modal-md)); }
+[data-gogh-surface="modal-lg"] { box-sizing: border-box; max-width: min(100%, var(--gogh-width-modal-lg)); }
+[data-gogh-surface="modal-xl"] { box-sizing: border-box; max-width: min(100%, var(--gogh-width-modal-xl)); }
+[data-gogh-surface="drawer"] { box-sizing: border-box; max-width: min(100%, var(--gogh-width-drawer)); }
+[data-gogh-surface="drawer-lg"] { box-sizing: border-box; max-width: min(100%, var(--gogh-width-drawer-lg)); }
+[data-gogh-surface="popover"] { box-sizing: border-box; max-width: min(100%, var(--gogh-width-popover)); }
+[data-gogh-surface="tooltip"] { box-sizing: border-box; max-width: min(100%, var(--gogh-width-tooltip)); }
+[data-gogh-surface="popover"][data-gogh-calendar] {
+  --gogh-width-popover: var(--gogh-calendar-width, 100%);
+}
+[data-gogh-surface="dialog"], [data-gogh-surface^="modal-"] {
+  max-height: var(--gogh-modal-height);
+  width: calc(100% - 2 * max(var(--gogh-dialog-gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)));
+}
+[data-gogh-surface="sheet"] {
+  box-sizing: border-box;
+  width: var(--gogh-sheet-width);
+  max-width: 100%;
+  max-height: var(--gogh-sheet-height);
+}
+@media (min-width: 768px) {
+  [data-gogh-surface="dialog"], [data-gogh-surface^="modal-"] { width: auto; max-height: 100dvh; }
+}

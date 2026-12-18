@@ -1,0 +1,21 @@
+.gogh-feedback {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-block-start: var(--space-1);
+  gap: var(--space-1) var(--space-2);
+}
+.gogh-feedback > .gogh-field-helper { margin: 0; }
+.gogh-counter {
+  margin-inline-start: auto;
+  font: 400 .75rem/1.5 var(--gogh-family);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-inline-size: var(--counter-width, auto);
+  text-align: end;
+  unicode-bidi: isolate;
+  color: var(--text-helper);
+}
+.gogh-counter[data-tone="warning"] { color: var(--status-warning-foreground); }
+.gogh-counter[data-tone="error"] { color: var(--status-error-foreground); }
+.gogh-counter[data-visible="false"] { visibility: hidden; }

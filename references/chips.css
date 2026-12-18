@@ -1,0 +1,23 @@
+.gogh-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  white-space: nowrap;
+}
+.gogh-chip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  box-sizing: border-box;
+  block-size: 24px;
+  padding-inline: var(--space-2);
+  font: 500 .75rem/1.5 var(--gogh-family);
+  color: var(--text-body);
+  background: var(--surface-secondary);
+  border-radius: var(--radius-sm);
+  border: none;
+  box-shadow: none;
+}
+.gogh-chip [data-remove-icon] { width: 14px; height: 14px; }

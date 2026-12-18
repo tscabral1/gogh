@@ -1,0 +1,57 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const {createServer}=require('node:http')
+const {pathToFileURL}=require('node:url')
+const {resolve}=require('node:path')
+const {chromium}=require('playwright')
+
+test('Rendered evidence preserves scope, theme and responsive differences without copying content',async t=>{
+  const {extractPage}=await import('../dist/.gogh/scripts/reference-browser.mjs')
+  const requests=[]
+  const server=createServer((req,res)=>{
+    requests.push(req.url)
+    res.writeHead(200,{'content-type':'text/html'})
+    res.end('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{--brand:#c14673;--api-key:12345}h1{font:600 22px/1.4 Georgia;color:var(--brand);letter-spacing:1px}button{border-radius:7px}@media(min-width:768px){h1{font-size:44px}}@media(prefers-color-scheme:dark){h1{color:#abc}}</style><main><h1>Private words</h1><button>Dismiss</button><button>Save</button><input value="private input"></main><aside>Outside scope</aside>')
+  })
+  await new Promise(r=>server.listen(0,'127.0.0.1',r))
+  t.after(()=>server.close())
+  const url='http://127.0.0.1:'+server.address().port+'/?test=private'
+  const state={scope:'Hero',answers:{mode:'defaults',palette:'yes',accent:'no',icons:'Lucide',profiles:'base'}}
+  const report=await extractPage(url,state,{selector:'main'})
+  assert.equal(report.scope,'Hero')
+  assert.equal(report.inputs.length,8)
+  assert.doesNotMatch(JSON.stringify(report),/private|api-key|aside/i)
+  for(const {view} of report.inputs){
+    const rows=report.rows.filter(r=>r.sources[0].view===view)
+    assert.ok(rows.some(r=>r.property==='font-size'&&r.role==='h1'&&r.value===(view.startsWith('390')?'22px':'44px')),view)
+    assert.ok(rows.some(r=>r.property==='type-sample'&&r.role==='h1'&&r.value.includes('weight 600')&&r.value.includes('tracking 1px')))
+    assert.ok(rows.some(r=>r.property==='font-family'&&r.role==='h1'&&r.comparison.includes('Review family')))
+    assert.ok(rows.some(r=>r.property==='color'&&r.role==='h1'&&r.value===(view.includes('dark')?'rgb(170, 187, 204)':'rgb(193, 70, 115)')))
+    assert.ok(rows.some(r=>r.property==='border-radius'&&r.role==='button'&&r.value==='7px'&&r.count===2))
+    assert.ok(rows.some(r=>r.property==='--brand'))
+    assert.ok(rows.some(r=>r.property==='media'))
+  }
+  assert.ok(requests.length>=8)
+})
+test('The offline extractor treats inputs as text and saves a small topical report',async t=>{
+  const browser=await chromium.launch({channel:'chrome'})
+  t.after(()=>browser.close())
+  const page=await browser.newPage({offline:true,viewport:{width:320,height:800}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())})
+  page.setDefaultTimeout(4500)
+  await page.goto(pathToFileURL(resolve('dist/Gogh-Helper.html')).href)
+  const before=await page.textContent('#summary')
+  await page.setInputFiles('#designFiles',{name:'design.html',mimeType:'text/html',buffer:Buffer.from('<script>document.body.innerHTML="bad"</script><style>h1 {font-size: 42px; color: red;}</style>')})
+  await page.click('#extract')
+  await page.waitForFunction(()=>document.getElementById('evidence').textContent.includes('42px'))
+  await page.selectOption('#designTopic','typography')
+  assert.doesNotMatch(await page.innerText('#evidence'),/red\b|## colors/)
+  const saved=page.waitForEvent('download')
+  await page.click('#saveExcerpt')
+  assert.equal((await saved).suggestedFilename(),'summary.md')
+  assert.equal(await page.textContent('#summary'),before)
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  assert.deepEqual(errors,[])
+})

@@ -1,0 +1,37 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {tooltipTiming} from '../dist/.gogh/scripts/tooltip.mjs'
+
+test('tooltip respects delays, crossing and cancellation',t=>{
+ t.mock.timers.enable({apis:['setTimeout']})
+ const changes=[],tip=tooltipTiming(value=>changes.push(value))
+ tip.enter()
+ t.mock.timers.tick(399)
+ assert.deepEqual(changes,[])
+ tip.exit()
+ t.mock.timers.tick(500)
+ assert.deepEqual(changes,[])
+ tip.enter()
+ t.mock.timers.tick(400)
+ tip.exit()
+ t.mock.timers.tick(99)
+ tip.enterTip()
+ t.mock.timers.tick(1000)
+ assert.deepEqual(changes,[true])
+ tip.exitTip()
+ t.mock.timers.tick(100)
+ assert.deepEqual(changes,[true,false])
+})
+test('focus opens immediately and Escape dispenses without reopening',t=>{
+ t.mock.timers.enable({apis:['setTimeout']})
+ const changes=[],tip=tooltipTiming(value=>changes.push(value))
+ tip.enter()
+ tip.focus()
+ assert.deepEqual(changes,[true])
+ tip.exit()
+ t.mock.timers.tick(1000)
+ assert.equal(tip.escape(),true)
+ assert.equal(tip.escape(),false)
+ t.mock.timers.tick(1000)
+ assert.deepEqual(changes,[true,false])
+})

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Release hashes cover exact file bytes, including line endings.
+dist/** -text
+*.woff2 binary
+*.png binary
+*.zip binary

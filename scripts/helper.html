@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>Gogh — Project helper</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(data:font/woff2;base64,FONT_DATA);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+body{max-width:52rem;margin:auto;padding:24px 16px 64px;font:1rem/1.6 "Plus Jakarta Sans",sans-serif;color:#171717;background:white;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.3;letter-spacing:-.02em}h1{font-size:2rem}h2{font-size:1.375rem}
+section,details{border-top:1px solid #d4d4d4;margin-top:24px;padding-top:16px}
+input,select,button,summary{font:inherit;min-height:48px;border-radius:8px;padding:8px 12px;border:1px solid #737373;color:inherit;background:white;max-width:100%}
+select,input:not([type=checkbox]){width:100%;display:block;margin:4px 0 12px}
+button,summary,label{cursor:pointer;font-weight:600}
+summary{border:none;padding-left:0}
+button:hover{background:#f5f5f5}
+button.primary{background:#171717;color:white}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+button.primary:focus-visible{outline-color:#171717}
+label{display:block;padding:8px 0;min-height:48px}input[type=checkbox]{min-height:0;width:20px;height:20px;vertical-align:middle}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+#status{font-weight:600}
+@media(min-width:768px){body{padding:48px 40px}}
+</style>
+<main>
+<h1>Gogh</h1>
+<nav aria-label="Gogh workspace"><label>Go to a tool<select id="jump"><option value="">Choose a section</option></select></label></nav>
+<details id="workspace"><summary>Project dashboard</summary>
+<p>Review local reports in selection order. Use synthetic data. Files stay in this tab.</p>
+<label>Reports from verify, visual or audit<input id="historyFiles" type="file" accept=".json" multiple></label>
+<pre id="historyResults" aria-live="polite"></pre>
+<label>Current task<input id="liteTask" maxlength="160"></label>
+<button type="button" id="resumeLite">Save Lite handoff</button>
+<p>For agent integration, generate adapters in a new folder and merge only your project's selected instructions.</p>
+</details>
+<p>One project, one decision at a time. Files stay in this tab. Save a record before closing.</p>
+<details id="settings" open>
+<summary>Project settings</summary>
+<label>Area or project<input id="scope" value="Project" maxlength="180"></label>
+<label><input type="checkbox" id="existing"> Existing interface (review it first)</label>
+<label><input type="checkbox" id="skip"> This task needs no icons</label>
+<label>Resume from a saved record<input type="file" id="openFile" accept=".json"></label>
+</details>
+<section>
+<h2 id="question" tabindex="-1"></h2>
+<pre id="hint"></pre>
+<form id="form"><div id="options" class="row"></div></form>
+<p role="alert" id="status"></p>
+<div class="row"><button id="undo">Undo last change</button><button id="save">Save record</button></div>
+</section>
+<details><summary>Decision summary for chat</summary>
+<p>Check against earlier decisions. Resolve remaining properties separately before implementation.</p>
+<pre id="summary"></pre><button id="exportPlan">Save summary</button></details>
+<details><summary>Generate project tokens</summary>
+<p>Finish setup first. Review omissions and use the generated variables only in this area. Keep the existing token source when one exists.</p>
+<label>Approved token overrides (optional flat JSON file)<input id="overrides" type="file" accept=".json"></label>
+<pre id="policyNote"></pre>
+<div class="row"><button id="system">Save design system</button><button id="tokenJson">Save tokens</button><button id="tokenCss">Save CSS</button></div>
+</details>
+<details><summary>Gogh instructions for a short chat</summary>
+<label>Choose one section<select id="guide"></select></label>
+<pre id="section"></pre></details>
+<section>
+<h2>Extract design values</h2>
+<p>Select stylesheets, component files, saved HTML or a package manifest. The helper reads text locally. It never runs the selected code. Use the modular command to measure a live page.</p>
+<label>Source files with distinct names<input type="file" multiple id="designFiles"></label>
+<label>Show observations for<select id="designTopic"><option value="all">All topics</option></select></label>
+<div class="row"><button id="extract" class="primary">Extract values</button><button id="saveEvidence" hidden>Save full JSON</button><button id="saveExcerpt" hidden>Save chat summary</button></div>
+<p id="extractionStatus" role="status"></p>
+<pre id="evidence"></pre>
+</section>
+<section>
+<h2>Component catalog</h2>
+<p>These examples show Gogh defaults. Keep your approved choices, stack and existing components. Sample actions affect only the preview.</p>
+<label>Reference implementation<select id="component"></select></label>
+<label>Preview theme<select id="previewTheme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Preview width<select id="sampleWidth"><option value="100%">Available width</option><option value="320px">Phone</option><option value="768px">Tablet</option><option value="1280px">Desktop</option></select></label>
+<label><input type="checkbox" id="projectPreview" disabled>Use saved project tokens in this example</label>
+<p>Sample markup and bundled libraries stay unchanged. Review missing fonts, custom components and omitted token groups separately.</p>
+<details><summary>Inspect and try approved tokens</summary>
+<p>Enable inspection and select an element in the sample. Changes affect this preview only. Download the scoped rule for review before using it in your project.</p>
+<label><input type="checkbox" id="pickElement">Inspect the next element</label>
+<pre id="picked" role="status"></pre>
+<label>Property<select id="sampleProperty"><option>color</option><option>background-color</option><option>border-radius</option><option>gap</option><option>padding</option><option>font-size</option><option>font-family</option></select></label>
+<label>Project token<select id="sampleToken"></select></label>
+<div class="row"><button id="tryToken" disabled>Preview token</button><button id="resetSample">Reset sample</button><button id="saveSample" disabled>Save preview CSS</button></div>
+</details>
+<details><summary>Project exports and industry checks</summary>
+<label>Format<select id="format"></select></label><button id="exportStudio" disabled>Save format</button>
+<label>Industry<select id="industry"></select></label><p id="industryNote"></p>
+<button id="saveBench">Save benchmark prompts</button>
+<label>Local benchmark responses<input type="file" id="benchInput" accept=".json"></label><pre id="benchResult" role="status"></pre>
+</details>
+<p id="check"></p>
+<div style="overflow:auto">
+<iframe id="live" title="Component preview" sandbox="allow-scripts allow-forms" style="width:100%;height:26rem;border:1px solid #737373;border-radius:8px"></iframe></div>
+<div class="row"><button id="demo">Save offline example</button><button id="snippet">Save chat excerpt</button></div>
+<details><summary>Code for this component</summary><pre id="source"></pre></details>
+</section>
+<section>
+<h2>Review usability</h2>
+<p>Review one task. Choose source files, record observations, or do both. Use test data and keep private details out of notes. Save your report before switching tasks.</p>
+<label>Task<input id="uxTask" maxlength="200" placeholder="Save a draft"></label>
+<label>Optional source files with distinct names<input type="file" multiple id="uxFiles"></label>
+<details><summary>Walk through ten usability checks</summary>
+<p>Start on a phone, then repeat with a keyboard on desktop. Leave unseen behavior UNTESTED. For each other result, describe the step and evidence or explain why it does not apply.</p>
+<div id="uxChecks"></div></details>
+<div class="row"><button class="primary" id="uxRun">Review usability</button><button id="uxShort" hidden>Save chat summary</button><button id="uxJSON" hidden>Save full JSON</button><button id="uxClear">Clear UX review</button></div>
+<pre id="uxResult" role="status"></pre>
+<details><summary>Full UX review</summary><pre id="uxFull"></pre></details>
+</section>
+<section>
+<h2>Review performance</h2>
+<p>Inspect source files and asset sizes locally. Use the local browser command to measure actual page loads. These checks never change your design.</p>
+<label>Source files, images, fonts or media with distinct names<input type="file" multiple id="perfFiles"></label>
+<label>Optional budget override (JSON)<input type="file" accept=".json" id="perfBudget"></label>
+<details><summary>Default review thresholds</summary><p>File thresholds are in bytes. LCP is in milliseconds. CLS is a unitless score. These are review triggers, not approval criteria.</p><pre id="perfDefaults"></pre></details>
+<div class="row"><button class="primary" id="perfRun">Review performance</button><button id="perfShort" hidden>Save chat summary</button><button id="perfJSON" hidden>Save full JSON</button></div>
+<pre id="perfResult" role="status"></pre>
+<details><summary>All performance findings</summary><pre id="perfFull"></pre></details>
+</section>
+<section>
+<h2>Review product copy</h2>
+<p>Paste plain text or select source and translation files. Keep one language per batch when possible. Matches need human review. The tool cannot identify the author or authenticate claims.</p>
+<label>Language rules<select id="copyLang"><option value="auto">English, Portuguese and Spanish</option><option value="en">English</option><option value="pt">Portuguese</option><option value="es">Spanish</option><option value="neutral">General checks only</option></select></label>
+<label>Product text<textarea rows="5" maxlength="100000" id="copyText" style="width:100%;font:inherit;padding:12px;border-radius:6px;display:block;color:inherit;background:inherit"></textarea></label>
+<label>Optional files with distinct names<input id="copyFiles" type="file" multiple></label>
+<div class="row"><button class="primary" id="reviewCopy">Review copy</button><button id="copyShort" hidden>Save chat summary</button><button id="copyJSON" hidden>Save full JSON</button></div>
+<pre role="status" id="copySummary"></pre>
+<details><summary>All content findings</summary><pre id="copyFull"></pre></details>
+</section>
+<section>
+<h2>Review source files</h2>
+<p>Choose HTML, CSS or component files with distinct names. Review matches before changing code. P0 is the highest priority.</p>
+<label>Project folder for this batch (use . for the project root)<input id="folder" placeholder="src/components"></label>
+<label>Source files from the same folder<input type="file" multiple id="files"></label>
+<div class="row"><button id="scan" class="primary">Run review</button><button id="download" hidden>Save report</button></div>
+<pre id="report" role="status"></pre>
+<details><summary>Preview token corrections</summary>
+<p>Select one dedicated CSS file with a single :root block. Save a separate copy and review it before use. Original files stay unchanged.</p>
+<button id="preview">Preview corrections</button> <button hidden id="corrected">Save corrected copy</button>
+<pre id="previewText" role="status"></pre></details>
+<div id="approvals"  hidden>
+<h3>Record a design exception</h3>
+<p>Only record an explicit user request for this exact occurrence. Accessibility findings remain open.</p>
+<label>Finding<select id="finding"></select></label>
+<label>Reason and source<input id="reason" maxlength="500"></label>
+<button id="approve">Record explicit approval</button><p role="status" id="notice"></p>
+</div>
+</section>
+<details><summary>Font license</summary><pre id="license"></pre></details>
+</main>
+<script>
+(()=>{
+'use strict'
+/* ENGINE */
+/* EXTRACT */
+/* CATALOG */
+/* STUDIO */
+const guides=/* GUIDES */ []
+const $=id=>document.getElementById(id)
+$('license').textContent=/* LICENSE */ ''
+guides.forEach((part,i)=>$('guide').add(new Option(part.split('\n')[0].replace(/^# /,''),i)))
+$('guide').onchange=()=>$('section').textContent=guides[$('guide').value]
+$('guide').onchange()
+for(const item of catalog) $('component').add(new Option(item.group+' / '+item.title,item.id))
+let samplePath='',sampleRule=''
+function sampleInspector(){
+  let picking=false,target
+  addEventListener('message',event=>{
+    if(event.source!==parent)return
+    const data=event.data
+    if(data.pick!==undefined)picking=!!data.pick
+    if(data.prop&&target&&/^[a-z-]+$/.test(data.prop)&&/^[a-z0-9-]+$/.test(data.token)){
+      target.style.setProperty(data.prop,'var(--'+data.token+')')
+      parent.postMessage({value:getComputedStyle(target).getPropertyValue(data.prop)},'*')
+    }
+  })
+  addEventListener('click',event=>{
+    if(!picking||!event.target.closest('#example'))return
+    event.preventDefault();event.stopImmediatePropagation();picking=false
+    target=event.target
+    const parts=[]
+    for(let el=target;el.id!=='example';el=el.parentElement)parts.unshift(':nth-child('+([...el.parentElement.children].indexOf(el)+1)+')')
+    const s=getComputedStyle(target)
+    parent.postMessage({samplePath:['#example',...parts].join(' > '),values:[s.color,s.fontFamily,s.fontSize,s.padding,s.borderRadius]},'*')
+  },true)
+}
+const sendSample=data=>$('live').contentWindow.postMessage(data,'*')
+$('pickElement').onchange=()=>sendSample({pick:$('pickElement').checked})
+$('live').onload=()=>$('pickElement').onchange()
+window.addEventListener('message',event=>{
+  if(event.source!==$('live').contentWindow||!event.data)return
+  const {samplePath:path,values,value}=event.data
+  if(path&&/^#example( > :nth-child\(\d+\))*$/.test(path)&&Array.isArray(values)){
+    samplePath=path
+    $('picked').textContent=[path,...values].join('\n')
+    $('pickElement').checked=false
+    $('tryToken').disabled=!$('projectPreview').checked
+    $('saveSample').disabled=true
+  }else if(typeof value==='string')$('picked').textContent=sampleRule+'\nComputed value: '+value
+})
+$('tryToken').onclick=()=>{
+  const prop=$('sampleProperty').value,token=$('sampleToken').value
+  if(!samplePath||!token)return
+  sendSample({prop,token})
+  sampleRule=samplePath+' { '+prop+': var(--'+token+'); }'
+  $('saveSample').disabled=false
+}
+$('saveSample').onclick=()=>save('preview.css',sampleRule)
+$('sampleWidth').onchange=()=>{
+  $('live').style.width=$('sampleWidth').value
+  $('live').style.maxWidth='none'
+}
+$('resetSample').onclick=$('projectPreview').onchange=()=>showExample()
+for(const [id] of Object.entries(industries))$('industry').add(new Option(id,id))
+$('industry').onchange=()=>$('industryNote').textContent=industries[$('industry').value]
+$('industry').onchange()
+$('exportStudio').onclick=()=>{
+  const key=$('format').value,value=tokenFormats(compile(state))[key]
+  save(key,typeof value==='string'?value:JSON.stringify(value,null,2))
+}
+for(const [i,h] of [...document.querySelectorAll('main h2,main details>summary')].entries()){
+  if(!h.id)h.id='section-'+i
+  $('jump').add(new Option((i+1)+'. '+(h.textContent||'Design interview'),h.id))
+}
+$('jump').onchange=()=>{
+  const el=$($('jump').value)
+  if(!el)return
+  for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true
+  el.tabIndex=-1
+  el.focus()
+  el.scrollIntoView()
+}
+$('resumeLite').onclick=()=>save('resume.json',JSON.stringify({task:$('liteTask').value,scope:state.scope,next:questionLine(next(state)),resume:state,exceptions:state.exceptions},null,2))
+$('historyFiles').onchange=async()=>{
+  const lines=[]
+  let previous
+  for(const file of [...$('historyFiles').files].slice(0,12)){
+    try{
+      if(file.size>24000000)throw Error()
+      const data=JSON.parse(await file.text()),v=data.visual||data
+      if(!Array.isArray(data.findings)&&!Array.isArray(v.runs))throw Error()
+      const open=data.findings?.filter(x=>!x.accepted).length??v.matches
+      const key=JSON.stringify([data.command,data.scope,v.config,data.policy])
+      const delta=previous?.key===key?' | Change in findings: '+(open-previous.open):''
+      previous={key,open}
+      lines.push(file.name+' | '+(data.evidence?.status||(v.partial?'PARTIAL':'Review required'))+' | Findings: '+open+delta,
+        'Style coverage: '+(data.evidence?.styleCoverage??'unknown')+' | Exceptions: '+(data.evidence?.exceptions??data.findings?.filter(x=>x.accepted).length??'unknown'),
+        'Previews: '+(v.runs?.length??'UNTESTED')+' | Changed: '+(v.changes??'unknown'),
+        ...[...(data.findings||[]),...(v.runs||[]).flatMap(r=>r.findings||[])].filter(x=>!x.accepted).slice(0,5).map(x=>[x.priority,x.rule,x.path||x.target,x.fix].join(' ')),'')
+    }catch{lines.push(file.name+' | Invalid or oversized report.')}
+  }
+  $('historyResults').textContent=lines.join('\n')
+}
+$('saveBench').onclick=()=>save('tasks.json',JSON.stringify(benchCases.map(([id,prompt])=>({id,prompt,category:benchGroup(id)})),null,2))
+$('benchInput').onchange=safe(async()=>{
+  $('benchResult').textContent=''
+  const file=$('benchInput').files[0]
+  if(!file)return
+  if(file.size>8000000)throw Error('Choose a smaller file.')
+  $('benchResult').textContent='Keyword matches require human review.\n'+JSON.stringify(benchmark(JSON.parse(await file.text())),null,2)
+},'benchResult')
+function showExample(){
+  samplePath=sampleRule=''
+  $('tryToken').disabled=$('saveSample').disabled=true
+  $('picked').textContent=''
+  const item=findExample($('component').value)
+  $('source').textContent=excerpt(item.id)
+  $('check').textContent=item.check
+  $('live').title=item.title+' example'
+  let html=examplePage(item.id,$('previewTheme').value)
+  if($('projectPreview').checked)html=html.replace('</style>',()=>studioCSS(compile(state))+'</style>')
+  $('live').srcdoc=html.replace('</html>',()=>'<script>('+sampleInspector.toString()+')()<\/script></html>')
+}
+$('component').onchange=$('previewTheme').onchange=showExample
+$('demo').onclick=()=>save($('component').value+'.html',$('live').srcdoc)
+$('snippet').onclick=()=>save($('component').value+'.txt',$('source').textContent)
+showExample()
+let state=record(),historyStack=[],report,locked=false,batch,correction
+function safe(fn,id='status'){
+  return async event=>{
+    event.preventDefault()
+    $('status').textContent=''
+    try{await fn(event)}catch(e){$(id).textContent=e.message}
+  }
+}
+function save(name,content){
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}))
+  a.download=name
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+let observations,runId=0
+for(const topic of extractionTopics)$('designTopic').add(new Option(topic,topic))
+function resetEvidence(){
+  resetUX()
+  resetPerformance()
+  resetCopy()
+  runId++
+  observations=null
+  $('evidence').textContent=$('extractionStatus').textContent=''
+  $('saveEvidence').hidden=$('saveExcerpt').hidden=true
+}
+function displayEvidence(){
+  if(!observations)return
+  const topic=$('designTopic').value
+  $('evidence').textContent=extractionSummary(observations,topic,topic==='all'?4:16)
+  $('extractionStatus').textContent=observations.rows.length+' groups across all topics. No decisions changed.'
+  $('saveEvidence').hidden=$('saveExcerpt').hidden=false
+}
+$('designFiles').onchange=resetEvidence
+$('designTopic').onchange=displayEvidence
+$('extract').onclick=safe(async()=>{
+  resetEvidence()
+  const id=runId,files=[...$('designFiles').files]
+  if(!files.length||files.length>500||files.some(f=>f.size>1048576)||files.reduce((n,f)=>n+f.size,0)>8388608)throw Error('Select up to 500 files, 1 MiB each and 8 MiB total.')
+  const sources=await Promise.all(files.map(async f=>({path:f.name,text:await f.text()})))
+  if(id!==runId)return
+  observations=extractSource(sources,state)
+  displayEvidence()
+},'extractionStatus')
+$('saveEvidence').onclick=()=>save('observations.json',JSON.stringify(observations,null,2))
+$('saveExcerpt').onclick=()=>save('summary.md',$('evidence').textContent)
+let uxReport,uxVersion=0
+function resetUX(){
+  uxVersion++
+  uxReport=null
+  $('uxShort').hidden=$('uxJSON').hidden=true
+  $('uxFull').textContent=$('uxResult').textContent=''
+}
+const uxFields=uxChecks.map(([id,question])=>{
+  const row=document.createElement('div'),label=document.createElement('label'),select=document.createElement('select')
+  const evidence=document.createElement('label'),note=document.createElement('input')
+  label.textContent=question
+  for(const status of ['UNTESTED','PASS','ISSUE','N/A'])select.add(new Option(status,status))
+  label.append(select)
+  evidence.textContent='Evidence or reason · '+id
+  note.maxLength=500
+  evidence.append(note)
+  row.append(label,evidence)
+  $('uxChecks').append(row)
+  select.onchange=note.oninput=resetUX
+  return {id,select,note}
+})
+$('uxTask').oninput=$('uxFiles').onchange=resetUX
+$('uxClear').onclick=()=>{
+  resetUX()
+  $('uxTask').value=$('uxFiles').value=''
+  for(const {select,note} of uxFields){select.selectedIndex=0;note.value=''}
+}
+$('uxRun').onclick=safe(async()=>{
+  resetUX()
+  const current=uxVersion,files=[...$('uxFiles').files],task=$('uxTask').value
+  if(!files.length&&!task.trim())throw Error('Describe a task or choose source files.')
+  if(files.length>500||files.some(f=>f.size>1048576)||files.reduce((n,f)=>n+f.size,0)>8388608)throw Error('Choose smaller batches.')
+  const observations=Object.fromEntries(uxFields.map(({id,select,note})=>[id,{status:select.value,note:note.value}]))
+  const sources=await Promise.all(files.map(async f=>({path:f.name,text:await f.text()})))
+  if(current!==uxVersion)return
+  uxReport=uxReview(sources,state.scope,observations,task)
+  $('uxResult').textContent=uxSummary(uxReport,true)
+  $('uxFull').textContent=uxSummary(uxReport)
+  $('uxShort').hidden=$('uxJSON').hidden=false
+},'uxResult')
+$('uxShort').onclick=()=>save('ux-summary.md',uxSummary(uxReport,true))
+$('uxJSON').onclick=()=>save('ux.json',JSON.stringify(uxReport,null,2))
+let perfReport,perfVersion=0
+$('perfDefaults').textContent=JSON.stringify(performanceDefaults,null,2)
+function resetPerformance(){
+  perfVersion++
+  perfReport=null
+  $('perfShort').hidden=$('perfJSON').hidden=true
+  $('perfFull').textContent=$('perfResult').textContent=''
+}
+$('perfFiles').onchange=$('perfBudget').onchange=resetPerformance
+$('perfRun').onclick=safe(async()=>{
+  resetPerformance()
+  const current=perfVersion,files=[...$('perfFiles').files],settings=$('perfBudget').files[0]
+  if(!files.length||files.length>500)throw Error('Choose 1 to 500 files.')
+  if(settings?.size>16384)throw Error('Select a small performance budget JSON file.')
+  const budget=settings?performanceBudget(JSON.parse(await settings.text())):performanceDefaults
+  const read=f=>!binaryAsset(f.name)&&f.size<=1048576
+  if(files.filter(read).reduce((n,f)=>n+f.size,0)>8388608)throw Error('Use batches of up to 8 MiB of text.')
+  const sources=await Promise.all(files.map(async f=>({path:f.name,bytes:f.size,text:read(f)?await f.text():undefined})))
+  if(current!==perfVersion)return
+  perfReport=inspectPerformance(sources,budget)
+  perfReport.scope=state.scope
+  $('perfResult').textContent=performanceSummary(perfReport,true)
+  $('perfFull').textContent=performanceSummary(perfReport)
+  $('perfShort').hidden=$('perfJSON').hidden=false
+},'perfResult')
+$('perfShort').onclick=()=>save('performance-summary.md',performanceSummary(perfReport,true))
+$('perfJSON').onclick=()=>save('performance.json',JSON.stringify(perfReport,null,2))
+let copyReport,copyVersion=0
+function resetCopy(){
+  copyVersion++
+  copyReport=null
+  $('copyShort').hidden=$('copyJSON').hidden=true
+  $('copyFull').textContent=$('copySummary').textContent=''
+}
+$('copyFiles').onchange=$('copyText').oninput=$('copyLang').onchange=resetCopy
+$('reviewCopy').onclick=safe(async()=>{
+  resetCopy()
+  const current=copyVersion,files=[...$('copyFiles').files],typed=$('copyText').value
+  if(files.length>500||files.some(f=>f.size>1048576)||files.reduce((n,f)=>n+f.size,0)+new Blob([typed]).size>8388608)throw Error('Choose smaller batches.')
+  const contents=await Promise.all(files.map(async f=>({path:f.name,text:await f.text()})))
+  if(current!==copyVersion)return
+  if(typed.trim())contents.unshift({path:'pasted-copy.txt',text:typed})
+  if(!contents.length)throw Error('Paste text or choose source files.')
+  copyReport=audit(contents,state,{contentOnly:true,language:$('copyLang').value})
+  $('copySummary').textContent=shortCopyReport(copyReport)
+  $('copyFull').textContent=formatAudit(copyReport)
+  $('copyShort').hidden=$('copyJSON').hidden=false
+},'copySummary')
+$('copyShort').onclick=()=>save('content-summary.md',shortCopyReport(copyReport))
+$('copyJSON').onclick=()=>save('content-report.json',JSON.stringify(copyReport,null,2))
+function clearReport(){
+  report=null
+  batch=correction=null
+  $('corrected').hidden=true
+  $('previewText').textContent=''
+  $('notice').textContent=''
+  $('report').textContent=''
+  $('approvals').hidden=$('download').hidden=true
+}
+function change(updated,lock=true){
+  compile(updated)
+  historyStack.push([state,locked])
+  state=updated
+  locked=lock
+  draw()
+}
+function draw(focus=true){
+  resetEvidence()
+  clearReport()
+  $('scope').value=state.scope
+  $('existing').checked=state.existing
+  $('skip').checked=state.answers.icons==='not needed'
+  for(const id of ['scope','existing','skip']) $(id).disabled=locked
+  $('settings').open=!locked
+  const design=compile(state)
+    $('projectPreview').disabled=$('exportStudio').disabled=!design.enabled
+    $('sampleToken').replaceChildren()
+    $('format').replaceChildren()
+    if(design.enabled){
+      for(const name of Object.keys(design.tokens))$('sampleToken').add(new Option(name,name))
+      for(const name of Object.keys(tokenFormats(design)))$('format').add(new Option(name,name))
+    }
+    if($('projectPreview').checked){$('projectPreview').checked=!!design.enabled;showExample()}
+  $('policyNote').textContent=[Object.keys(design.tokens).length+' tokens.',...design.notes].join(' ')
+  for(const id of ['system','tokenJson','tokenCss']) $(id).disabled=!design.css
+  $('undo').disabled=!historyStack.length
+  const current=next(state)
+  $('summary').textContent=plan(state)
+  $('question').textContent=current?.question||'Setup recorded'
+  $('hint').textContent=current?questionLine(current).split('\n').slice(1+(current.choices.length?1:0)).join('\n'):'Read the decision summary and check remaining details.'
+  const options=$('options')
+  options.replaceChildren()
+  if(current){
+    if(!current.choices.length){
+      const input=document.createElement('input')
+      input.id='value'
+      input.required=true
+      input.maxLength=4096
+      input.setAttribute('aria-labelledby','question')
+      options.append(input)
+    }
+    for(const label of current.choices.length?current.choices:['Continue']){
+      const button=document.createElement('button')
+      button.textContent=label
+      if(!current.choices.length) button.className='primary'
+      options.append(button)
+    }
+    $('form').onsubmit=safe(e=>change(answer(state,current.key,current.choices.length?e.submitter.textContent:$('value').value)))
+  }else $('form').onsubmit=e=>e.preventDefault()
+  if(focus) $('question').focus()
+}
+for(const id of ['scope','existing','skip']) $(id).onchange=safe(()=>{
+  state=record({scope:$('scope').value.trim()||'Project',existing:$('existing').checked,answers:$('skip').checked?{icons:'not needed'}:{}})
+  if(id==='scope'){
+    resetEvidence()
+    $('scope').value=state.scope
+    $('summary').textContent=plan(state)
+    clearReport()
+    return
+  }
+  draw(false)
+})
+$('undo').onclick=safe(()=>{[state,locked]=historyStack.pop();draw()})
+$('openFile').onchange=safe(async e=>{
+  const file=e.target.files[0]
+  e.target.value=''
+  if(!file||file.size>2097152) throw Error('Choose a saved Gogh record under 2 MB.')
+  const data=JSON.parse(await file.text())
+  if(data?.version!==1) throw Error('Choose a version 1 Gogh record.')
+  const loaded=record(data)
+  compile(loaded)
+  change(loaded)
+})
+$('save').onclick=()=>save('decisions.json',JSON.stringify(state,null,2))
+$('exportPlan').onclick=()=>save('decisions.md',plan(state))
+$('overrides').onchange=safe(async e=>{
+  const file=e.target.files[0]
+  e.target.value=''
+  if(!file||file.size>1048576||next(state))throw Error('Finish setup and select a small flat JSON file.')
+  const updated=record({...state,tokens:JSON.parse(await file.text())})
+  compile(updated)
+  change(updated)
+},'policyNote')
+$('system').onclick=()=>save('design-system.json',JSON.stringify(compile(state),null,2))
+$('tokenCss').onclick=()=>save('tokens.css',compile(state).css)
+$('tokenJson').onclick=()=>save('tokens.json',JSON.stringify(compile(state).tokens,null,2))
+$('preview').onclick=safe(()=>{
+  if(!batch)throw Error('Run the review first.')
+  correction=repair(batch,state)
+  $('previewText').textContent=JSON.stringify(correction.changes,null,2)+'\n'+formatAudit(correction.after)
+  $('corrected').hidden=!correction.changes.length
+},'previewText')
+$('corrected').onclick=()=>save('reviewed-tokens.css',correction.source)
+$('files').onchange=clearReport
+$('folder').oninput=clearReport
+function showReport(files){
+  report=audit(files,state)
+  batch=files
+  $('report').textContent=formatAudit(report)
+  $('download').hidden=false
+  $('finding').replaceChildren()
+  report.findings.forEach((f,i)=>{
+    if(!f.content&&!f.accepted&&!f.accessibility) $('finding').add(new Option(f.path+':'+f.line+':'+f.column+' '+f.rule,i))
+  })
+  $('approvals').hidden=!$('finding').length
+}
+$('scan').onclick=safe(async()=>{
+  clearReport()
+  const folder=$('folder').value.trim().replaceAll('\\','/').replace(/\/$/,'')
+  if(folder!=='.'&&folder.split('/').some(s=>!s||s==='..'||s==='.'||s.includes(':'))) throw Error('Enter the project folder or . for the root.')
+  const files=[...$('files').files]
+  if(files.length>500||files.some(f=>f.size>1048576)||files.reduce((n,f)=>n+f.size,0)>8388608) throw Error('Choose smaller batches.')
+  showReport(await Promise.all(files.map(async f=>({path:folder==='.'?f.name:folder+'/'+f.name,text:await f.text()}))))
+},'report')
+$('download').onclick=()=>save('review.json',JSON.stringify(report,null,2))
+$('approve').onclick=safe(()=>{
+  const f=report.findings[$('finding').value]
+  if(!f||f.content||f.accessibility||f.accepted) throw Error('Select an open design finding.')
+  const item={scope:state.scope,id:f.id,reason:$('reason').value.trim(),approved:true}
+  const updated=record({...state,exceptions:[...state.exceptions,item]})
+  historyStack.push([state,locked])
+  state=updated
+  locked=true
+  $('reason').value=''
+  draw(false)
+  $('scan').click()
+  $('status').textContent='Approval recorded. Save the updated record.'
+},'notice')
+draw(false)
+})()
+</script>
+</html>

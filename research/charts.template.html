@@ -1,0 +1,90 @@
+<!doctype html><html lang="en-US"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gogh · Chart colors</title>
+<style>
+@font-face{font-family:Jakarta;src:url(data:font/woff2;base64,LOCAL_FONT);font-weight:200 800}
+*{box-sizing:border-box}
+body{margin:0;background:#fafafa;color:#171717;font:500 14px/1.55 Jakarta,sans-serif}
+main{width:min(1440px,100%);padding:28px clamp(16px,4vw,64px);margin:auto}
+header,form,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid #d4d4d4}
+strong{font-size:22px;letter-spacing:-1px}
+h1{font-size:clamp(26px,3vw,40px);letter-spacing:-.045em;margin:28px 0 4px;line-height:1.2}
+p{color:#525252;margin:0 0 20px}
+form{justify-content:flex-start;gap:16px;margin:24px 0}
+label{display:grid;gap:4px}
+select{font:inherit;color:inherit;background:white;border:1px solid #737373;border-radius:6px;min-height:48px;padding:0 12px}
+:focus-visible{outline:2px solid #171717;outline-offset:3px}
+#panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+article{border:1px solid #d4d4d4;border-radius:8px;overflow:hidden;min-width:0;background:white}
+h2{font-size:17px;letter-spacing:-.03em;margin:0;padding:16px 20px;border-bottom:1px solid #e5e5e5}
+section{padding:18px 16px;background:#fff;color:#171717}
+.dark{background:#171717;color:#fafafa}
+.plot{height:204px;margin:12px 0 16px}
+.row{font-size:13px;gap:6px;display:grid;grid-template-columns:24px 1fr auto auto;margin-top:8px;font-variant-numeric:tabular-nums}
+i{height:14px;border-radius:3px;background:var(--swatch)}
+code{font-size:13px}small{font-size:12px}
+.row small{min-width:52px;text-align:right}
+summary{cursor:pointer;padding:16px 0;font-weight:700}
+details{margin-top:16px;overflow:auto}
+table{border-collapse:collapse;width:100%}th,td{padding:8px;text-align:left;border-bottom:1px solid #ddd}
+@media(max-width:540px){form{display:grid;grid-template-columns:1fr 1fr;gap:8px}label,select{min-width:0}select{width:100%;padding:0 6px}}
+</style>
+<main>
+<header><strong>Gogh</strong><span>Color Study · Chart.js</span></header>
+<h1>Chart palettes</h1>
+<p>Orders by channel · January to June · Sample data</p>
+<form>
+<label>Series<select id="count"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+<label>Chart<select id="kind"><option value="line">Lines</option><option value="bar">Bars</option></select></label>
+<label>Theme<select id="theme"><option value="both">Both</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Palette<select id="choice"><option value="all">Compare</option><option value="0">A · Mineral</option><option value="1">B · Editorial</option><option value="2">C · Ocean</option></select></label>
+</form>
+<p id="info" role="status"></p>
+<div id="panels"></div>
+<details><summary>See demo data</summary><table id="values"></table></details>
+<p>Ratios show contrast against the chart background. Line styles, markers, and labels also identify each series. Editorial is the approved palette for four or five series.</p>
+</main>
+<script>/* CHART_LOCAL */</script>
+<script>
+const $=id=>document.getElementById(id)
+const palettes=[
+ ['A · Mineral','245A85 08786C 98551B 755594 9C405D','85BCE8 5CCCB7 EEB078 B9A2DD F094AC'],
+ ['B · Editorial','2446AE A53C18 007355 833B98 846400','91B4FF FF9772 63D6AA DAA0F3 EDD061'],
+ ['C · Ocean','20385B 066A89 007A71 5844A2 506578','BED5F8 6ACAF0 5AD7C4 BCA9FF 9AAFC5']
+]
+const labels=['Jan','Feb','Mar','Apr','May','Jun']
+const names=['Store','Website','App','Partners','Phone']
+const data=[[62,73,65,84,76,97],[44,57,52,64,69,76],[38,32,43,47,40,56],[23,29,25,36,29,40],[12,18,14,21,17,26]]
+const marks=['●','■','▲','◆','✚'],points=['circle','rect','triangle','rectRot','crossRot']
+const dash=[[],[7,4],[2,3],[9,3,2,3],[4,3]]
+const graphs=[]
+function lum(hex){return hex.slice(1).match(/../g).reduce((s,c,i)=>{let x=parseInt(c,16)/255;return s+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)},0)}
+function ratio(a,b){const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(2).replace('.', '.')}
+function draw(){
+ graphs.splice(0).forEach(g=>g.destroy())
+ const n=Number($('count').value),type=$('kind').value,theme=$('theme').value,choice=$('choice').value
+ const list=n<4?[['Neutral','171717 737373 404040','FAFAFA A3A3A3 D4D4D4']]:palettes.filter((a,i)=>choice==='all'||i===+choice)
+ $('choice').disabled=n<4
+ $('info').textContent=n<4?'Up to three series, all options use Neutral. Select four or five to compare palettes.':'Compare the same series in each palette. The channel order is fixed.'
+ $('panels').replaceChildren()
+ $('values').innerHTML='<tr><th>Channel</th>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+data.slice(0,n).map((v,i)=>'<tr><th>'+names[i]+'</th>'+v.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+ for(const p of list){
+  const card=document.createElement('article')
+  card.innerHTML='<h2>'+p[0]+'</h2>'
+  $('panels').append(card)
+  for(const dark of [false,true]){
+   if(theme!=='both'&&dark!==(theme==='dark'))continue
+   const bg=dark?'#171717':'#FFFFFF',colors=p[dark?2:1].split(' ').slice(0,n).map(x=>'#'+x)
+   const box=document.createElement('section'),name=dark?'Dark':'Light'
+   box.className=dark?'dark':'light'
+   box.innerHTML='<b>'+name+'</b><div class="plot"><canvas role="img" aria-label="'+p[0]+', theme '+name+', orders by channel. See the table below."></canvas></div>'+colors.map((c,i)=>'<div class="row"><i style="--swatch:'+c+'"></i><span>'+(type==='line'?marks[i]+' ':String(i+1)+' · ')+names[i]+'</span><code>'+c+'</code><small>'+ratio(c,bg)+':1</small></div>').join('')
+   card.append(box)
+   const tick={color:dark?'#D4D4D4':'#525252',font:{family:'Jakarta',size:12},maxRotation:0}
+   graphs.push(new Chart(box.querySelector('canvas'),{type,data:{labels,datasets:colors.map((c,i)=>({label:names[i],data:data[i],borderColor:c,backgroundColor:c,borderWidth:type==='line'?2:0,borderDash:dash[i],pointStyle:points[i],pointRadius:4,pointHoverRadius:5,tension:0}))},options:{animation:false,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},colors:{enabled:false}},scales:{x:{ticks:tick,grid:{display:false}},y:{beginAtZero:true,max:100,ticks:{...tick,stepSize:25},grid:{color:dark?'#404040':'#E5E5E5'}}}}}))
+  }
+ }
+}
+document.querySelector('form').onchange=draw
+document.fonts.ready.then(draw)
+</script></html>

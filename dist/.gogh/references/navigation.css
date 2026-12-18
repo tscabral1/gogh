@@ -1,0 +1,81 @@
+:root {
+  --gogh-mobile-nav-header: 56px;
+  --gogh-tablet-nav-header: 64px;
+  --gogh-desktop-nav-header: 72px;
+  --gogh-mobile-nav-app-header: 56px;
+  --gogh-tablet-nav-app-header: 56px;
+  --gogh-desktop-nav-app-header: 64px;
+  --gogh-desktop-nav-sidebar: 256px;
+  --gogh-desktop-nav-sidebar-collapsed: 72px;
+  --gogh-mobile-nav-bottom: 64px;
+  --gogh-mobile-nav-item: 48px;
+  --gogh-tablet-nav-item: 44px;
+  --gogh-desktop-nav-item: 40px;
+  --gogh-mobile-nav-icon: 20px;
+  --gogh-tablet-nav-icon: 20px;
+  --gogh-desktop-nav-icon: 20px;
+  --gogh-mobile-nav-hamburger: 24px;
+  --gogh-tablet-nav-hamburger: 24px;
+  --gogh-mobile-nav-tab-height: 48px;
+  --gogh-tablet-nav-tab-height: 44px;
+  --gogh-desktop-nav-tab-height: 40px;
+  --gogh-mobile-nav-tab-font: 0.875rem;
+  --gogh-tablet-nav-tab-font: 0.875rem;
+  --gogh-desktop-nav-tab-font: 0.875rem;
+  --gogh-mobile-nav-tab-weight: 500;
+  --gogh-tablet-nav-tab-weight: 500;
+  --gogh-desktop-nav-tab-weight: 500;
+  --gogh-mobile-nav-tab-indicator: 2px;
+  --gogh-tablet-nav-tab-indicator: 2px;
+  --gogh-desktop-nav-tab-indicator: 2px;
+  --gogh-mobile-nav-tab-padding: 0.75rem;
+  --gogh-tablet-nav-tab-padding: 1rem;
+  --gogh-desktop-nav-tab-padding: 1rem;
+  --gogh-mobile-nav-tab-gap: 0.25rem;
+  --gogh-tablet-nav-tab-gap: 0.5rem;
+  --gogh-desktop-nav-tab-gap: 0.5rem;
+  --gogh-nav-crumb-font: 0.875rem;
+  --gogh-nav-crumb-weight: 400;
+  --gogh-nav-crumb-current: 500;
+  --gogh-nav-crumb-gap: 0.5rem;
+  --gogh-nav-crumb-separator: 16px;
+}
+:root {
+  --gogh-nav-header: var(--gogh-mobile-nav-header);
+  --gogh-nav-app-header: var(--gogh-mobile-nav-app-header);
+  --gogh-nav-sidebar: initial;
+  --gogh-nav-sidebar-collapsed: initial;
+  --gogh-nav-bottom: var(--gogh-mobile-nav-bottom);
+  --gogh-nav-item: var(--gogh-mobile-nav-item);
+  --gogh-nav-icon: var(--gogh-mobile-nav-icon);
+  --gogh-nav-hamburger: var(--gogh-mobile-nav-hamburger);
+  --gogh-nav-tab-height: var(--gogh-mobile-nav-tab-height);
+  --gogh-nav-tab-font: var(--gogh-mobile-nav-tab-font);
+  --gogh-nav-tab-weight: var(--gogh-mobile-nav-tab-weight);
+  --gogh-nav-tab-indicator: var(--gogh-mobile-nav-tab-indicator);
+  --gogh-nav-tab-padding: var(--gogh-mobile-nav-tab-padding);
+  --gogh-nav-tab-gap: var(--gogh-mobile-nav-tab-gap);
+  --gogh-nav-bottom-safe: calc(var(--gogh-nav-bottom) + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+:root {
+  --gogh-nav-header: var(--gogh-tablet-nav-header);
+  --gogh-nav-bottom: initial;
+  --gogh-nav-item: var(--gogh-tablet-nav-item);
+  --gogh-nav-tab-height: var(--gogh-tablet-nav-tab-height);
+  --gogh-nav-tab-padding: var(--gogh-tablet-nav-tab-padding);
+  --gogh-nav-tab-gap: var(--gogh-tablet-nav-tab-gap);
+  --gogh-nav-bottom-safe: initial;
+}
+}
+@media (min-width: 1024px) {
+:root {
+  --gogh-nav-header: var(--gogh-desktop-nav-header);
+  --gogh-nav-app-header: var(--gogh-desktop-nav-app-header);
+  --gogh-nav-sidebar: var(--gogh-desktop-nav-sidebar);
+  --gogh-nav-sidebar-collapsed: var(--gogh-desktop-nav-sidebar-collapsed);
+  --gogh-nav-item: var(--gogh-desktop-nav-item);
+  --gogh-nav-hamburger: initial;
+  --gogh-nav-tab-height: var(--gogh-desktop-nav-tab-height);
+}
+}

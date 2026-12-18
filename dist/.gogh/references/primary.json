@@ -1,0 +1,8 @@
+{
+  "light-primary": "var(--neutral-900)",
+  "dark-primary": "var(--neutral-50)",
+  "light-primary-foreground": "var(--neutral-50)",
+  "dark-primary-foreground": "var(--neutral-900)",
+  "light-primary-hover": "var(--neutral-800)",
+  "dark-primary-hover": "var(--neutral-200)"
+}

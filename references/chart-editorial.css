@@ -1,0 +1,14 @@
+:root[data-theme="light"] {
+  --chart-editorial-1: #2446AE;
+  --chart-editorial-2: #A53C18;
+  --chart-editorial-3: #007355;
+  --chart-editorial-4: #833B98;
+  --chart-editorial-5: #846400;
+}
+:root[data-theme="dark"] {
+  --chart-editorial-1: #91B4FF;
+  --chart-editorial-2: #FF9772;
+  --chart-editorial-3: #63D6AA;
+  --chart-editorial-4: #DAA0F3;
+  --chart-editorial-5: #EDD061;
+}

@@ -1,0 +1,31 @@
+[data-gogh-menubar] {
+  display: flex;
+  gap: var(--space-1);
+  background: inherit;
+  border: 0;
+  border-bottom: 1px solid var(--border-default);
+  box-shadow: none;
+}
+[data-gogh-menubar] [data-gogh-title] {
+  display: grid;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-body);
+  font-family: var(--gogh-family);
+  font-size: .875rem;
+  font-weight: 500;
+}
+[data-gogh-title] > span {
+  display: flex;
+  align-items: center;
+  min-height: var(--gogh-size-menu-item);
+  padding-inline: var(--space-3);
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+}
+[data-gogh-title]:is(:focus-visible,[aria-expanded="true"]) > span {
+  background: var(--surface-hover);
+}

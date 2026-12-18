@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gogh · Compare neutral palettes</title>
+<script src="../dist/.gogh/scripts/theme.js" data-theme-key="gogh:research:neutrals"></script>
+<link rel="stylesheet" href="../dist/.gogh/assets/fonts/normal.css">
+<link rel="stylesheet" href="../dist/.gogh/references/typography.css">
+<link rel="stylesheet" href="../dist/.gogh/references/spacing.css">
+<link rel="stylesheet" href="../dist/.gogh/references/density.css">
+<link rel="stylesheet" href="../dist/.gogh/references/controls.css">
+<style>
+:root{--paper:#fff;--ink:#161616;--quiet:#595959;--line:#d9d9d9;--edge:#888;--wash:#f4f4f4;--pad:var(--gogh-balanced-card-padding);--gap:var(--gogh-balanced-cards)}
+:root[data-theme=dark]{--paper:#111;--ink:#fafafa;--quiet:#bcbcbc;--line:#404040;--edge:#888;--wash:#242424}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:400 1rem/1.6 var(--gogh-family)}
+h1,h2,p,figure{margin:0}
+main{max-width:1240px;margin:auto;padding:0 var(--gogh-balanced-inline-margin) var(--space-16)}
+header,.row,.tools,.brand,.theme,summary{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+header,.row,.tools,summary{justify-content:space-between}
+header{padding:var(--space-3) 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:1.25rem;letter-spacing:-.04em}
+.brand svg{width:32px;height:32px}
+button,select,summary{color:inherit;background:transparent;font:500 .875rem/1.4 var(--gogh-family);cursor:pointer;min-height:48px}
+button,select{border:1px solid var(--edge);border-radius:6px;padding:var(--space-2) var(--space-3)}
+select{background:var(--paper);max-width:100%}
+button:hover,summary:hover{background:var(--wash)}
+button:active{background:var(--line)}
+.theme{gap:0}.theme button{border:0;border-radius:0;border-bottom:2px solid transparent}
+.theme button[aria-pressed=true]{border-color:currentColor}
+.intro{padding:var(--gogh-balanced-groups) 0}
+.intro p{margin-top:var(--space-3);color:var(--quiet);max-width:65ch}
+.tools{margin-bottom:var(--space-4)}
+.tools>div{display:flex;gap:var(--space-3);flex-wrap:wrap}
+.pair{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr)}
+article{min-width:0}
+.picker{padding-bottom:var(--space-3)}
+.picker label{display:flex;gap:var(--space-3);align-items:center;flex:1;flex-wrap:wrap;font-weight:600}
+.picker select{flex:1;min-width:9rem}
+.sample{color:var(--text);background:var(--base);padding:var(--pad);border-radius:10px;border:1px solid var(--rule)}
+.sample .muted{color:var(--sub)}
+.sample h2{margin:var(--space-1) 0 var(--space-5)}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:var(--pad)}
+.amount{font-variant-numeric:tabular-nums;letter-spacing:-.04em;font-size:clamp(1.4rem,3vw,2rem);line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+.chart{display:block;width:100%;height:128px;margin-top:var(--space-5)}
+.axis,.small{font-size:.8125rem;line-height:1.5}
+.rule{border-top:1px solid var(--rule);padding-top:var(--space-4);margin-top:var(--space-4)}
+.sample button{background:var(--text);color:var(--base);border:0;--color-focus:var(--text)}
+@media(hover:hover){.sample button:hover{background:var(--hover)}}
+.sample button:active{background:var(--sub)}
+.sample svg.icon{width:20px;height:20px;vertical-align:middle;margin-right:var(--space-2)}
+.sample .row{gap:var(--space-3)}
+.facts{margin-top:var(--space-4);display:grid;gap:var(--space-2)}
+.facts .row{font-size:.875rem}
+.scale{display:grid;grid-template-columns:repeat(11,1fr);margin:var(--space-4) 0 var(--space-2)}
+.swatch{height:44px;min-width:0}
+.tone{font-size:.875rem;color:var(--quiet)}
+.ratio{font-variant-numeric:tabular-nums;font-weight:600}
+details{border-top:1px solid var(--line);margin-top:var(--space-4)}
+summary{padding:var(--space-2) 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:1.25rem}
+details[open] summary:after{content:'−'}
+.hex{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:var(--space-2);margin:var(--space-2) 0}
+.hex div{font-size:.8125rem;display:flex;gap:var(--space-1);align-items:center}
+.chip{width:16px;height:16px;border:1px solid var(--edge);display:inline-block}
+.foot{margin-top:var(--space-8);padding-top:var(--space-4);border-top:1px solid var(--line);color:var(--quiet);font-size:.875rem}
+.all{display:grid;gap:var(--space-4);margin-top:var(--space-8)}
+.all button{display:grid;grid-template-columns:7rem 1fr;align-items:center;text-align:left;border:none;padding:0 var(--space-2)}
+.all .scale{margin:0}.all .swatch{height:32px}
+[hidden]{display:none!important}
+@media(min-width:768px){.pair:not(.solo){grid-template-columns:repeat(2,minmax(0,1fr))}.intro{padding:var(--space-10) 0}.chart{height:156px}}
+@media(max-width:420px){.theme button{padding-inline:var(--space-2)}.brand{font-size:1rem}.brand svg{width:24px}.theme{font-size:.8125rem}.all button{grid-template-columns:6rem 1fr}}
+@media(forced-colors:active){.swatch,.chip{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="16" r="13"/><path d="M22 12a7 7 0 1 0 1 5h-7"/></svg>Gogh</div>
+<div class="theme" role="group" aria-label="Theme"><button data-mode="light">Light</button><button data-mode="dark">Dark</button><button data-mode="system">System</button></div>
+</header>
+<div class="intro">
+<h1 class="gogh-h2">Neutral palettes</h1>
+<p>Compare warm and cool grays on the same dashboard. Typography, spacing, and data stay the same.</p>
+</div>
+<div class="tools">
+<label>Period <select id="period"><option>6 months</option><option>12 months</option></select></label>
+<div><button id="swap">Swap palettes</button><button id="solo">View one palette</button></div>
+</div>
+<div class="pair" id="pair"></div>
+<section class="all" aria-label="All scales">
+<h2 class="gogh-h4">Preview on the left</h2>
+</section>
+<p class="foot">Color study with fictitious data. Contrast is calculated on the solid colors of each sample. WCAG AA requires at least 4.5:1 contrast for normal text. The comparison does not change Gogh preferences.</p>
+</main>
+<script>
+const palettes=[
+ ['Neutral','Pure gray','fafafa f5f5f5 e5e5e5 d4d4d4 a3a3a3 737373 525252 404040 262626 171717 0a0a0a'],
+ ['Zinc','Subtle cool gray','fafafa f4f4f5 e4e4e7 d4d4d8 a1a1aa 71717a 52525b 3f3f46 27272a 18181b 09090b'],
+ ['Slate','Blue-gray','f8fafc f1f5f9 e2e8f0 cbd5e1 94a3b8 64748b 475569 334155 1e293b 0f172a 020617'],
+ ['Stone','Earthy gray','fafaf9 f5f5f4 e7e5e4 d6d3d1 a8a29e 78716c 57534e 44403c 292524 1c1917 0c0a09'],
+ ['Gogh','Gogh proposal · mineral gray','f7faf9 edf3f1 dce6e3 c3d2ce 97aca7 687f79 4c635e 374d48 263a36 182824 0d1816']
+].map(([name,tone,hex],i)=>({name,tone,id:'ABCDE'[i],colors:hex.split(' ').map(h=>'#'+h.toUpperCase())}))
+const steps=[50,100,200,300,400,500,600,700,800,900,950]
+const $=s=>document.querySelector(s)
+const pair=$('#pair')
+const scale=p=>'<div class="scale" aria-hidden="true">'+p.colors.map((c,i)=>'<span class="swatch" title="'+steps[i]+' · '+c+'" style="background:'+c+'"></span>').join('')+'</div>'
+function ratio(a,b){
+ const lum=c=>c.slice(1).match(/../g).map(k=>parseInt(k,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4).reduce((s,n,i)=>s+n*[.2126,.7152,.0722][i],0)
+ const x=lum(a),y=lum(b)
+ return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)
+}
+const choices=[0,4]
+const nums=[[12,17,13,21,18,24,20,26,25,33,29,31,26,34,40,37,42,48],[10,15,13,16,12,20,19,25,17,24,27,26,30,38,40,34,36,48]]
+let expanded=false
+function update(){
+ const dark=document.documentElement.dataset.theme==='dark'
+ const yearly=$('#period').selectedIndex
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===GoghTheme.mode))
+ choices.forEach((idx,i)=>{
+ const node=pair.children[i],p=palettes[idx],c=p.colors
+ const [base,surface,text,sub,rule,hover]=dark?[c[10],c[9],c[0],c[3],c[7],c[2]]:[c[1],'#FFFFFF',c[9],c[6],c[2],c[7]]
+ node.querySelector('select').value=idx
+ const sample=node.querySelector('.sample')
+ for(const [key,value] of Object.entries({base,surface,text,sub,rule,hover}))sample.style.setProperty('--'+key,value)
+ node.querySelector('.tone').textContent=p.tone
+ node.querySelector('.ramp').innerHTML=scale(p)
+ node.querySelector('.hex').innerHTML=c.map((color,j)=>'<div><span class="chip" style="background:'+color+'"></span>'+steps[j]+' '+color+'</div>').join('')
+ node.querySelector('.amount').textContent=yearly?'$86,240':'$48,000'
+ node.querySelector('.chart').innerHTML=nums[yearly].map((n,k)=>'<rect x="'+(k*20+2)+'" y="'+(100-n*2)+'" width="14" height="'+n*2+'" fill="'+(k===17?text:c[dark?4:6])+'"/>').join('')
+ node.querySelector('.axis').innerHTML=(yearly?['Jan','Mar','May','Jul','Sep','Nov']:['Jul','Aug','Sep','Oct','Nov','Dec']).map(m=>'<span>'+m+'</span>').join('')
+ node.querySelector('.extra').hidden=!expanded
+ node.querySelector('.report').setAttribute('aria-expanded',expanded)
+ node.querySelector('.report').textContent=expanded?'Hide summary':'Show summary'
+ node.querySelector('.extra').textContent=yearly?'Monthly average of $7,187 over 12 months.':'Monthly average of $8,000 over 6 months.'
+ node.querySelector('.facts').innerHTML=[['Text on background',text,base],['Text on panel',text,surface],['Secondary text on background',sub,base],['Secondary text in the panel',sub,surface],['Button',base,text]].map(([label,a,b])=>{
+ const v=ratio(a,b)
+ return '<div class="row"><span>'+label+'</span><span class="ratio">'+v.toFixed(2)+':1 · '+(v>=4.5?'AA':'Fail')+'</span></div>'
+ }).join('')
+ node.querySelector('.codes').textContent='Background '+base+' · Panel '+surface+' · Text '+text+' · Secondary '+sub
+ })
+}
+for(let i=0;i<2;i++){
+ const article=document.createElement('article')
+ article.innerHTML='<div class="row picker"><label>Palette '+(i+1)+'<select>'+palettes.map((p,k)=>'<option value="'+k+'">'+p.id+' · '+p.name+'</option>').join('')+'</select></label></div>'+
+ '<section class="sample"><p class="muted gogh-label">Financial</p><h2 class="gogh-h3">Overview</h2>'+
+ '<div class="panel"><p class="muted gogh-body-sm">Cumulative revenue</p><p class="amount"></p>'+
+ '<svg class="chart" role="img" aria-label="Revenue trends upward and peaks at the end of the period" viewBox="0 0 360 100" preserveAspectRatio="none"></svg>'+
+ '<div class="axis row muted"></div><div class="rule row"><span class="gogh-label">Report</span><button class="report"></button></div><p class="extra gogh-body-sm rule"></p></div></section>'+
+ '<div class="ramp"></div><p class="tone"></p><div class="facts"></div><details><summary>Color values</summary><p class="codes small"></p><div class="hex"></div></details>'
+ pair.append(article)
+ article.querySelector('select').onchange=e=>{choices[i]=Number(e.target.value);update()}
+ article.querySelector('.report').onclick=()=>{expanded=!expanded;update()}
+}
+palettes.forEach((p,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span>'+p.id+' · '+p.name+'</span>'+scale(p)
+ b.onclick=()=>{choices[0]=i;update();pair.querySelector('select').focus()}
+ $('.all').append(b)
+})
+$('#period').onchange=update
+$('#swap').onclick=()=>{choices.reverse();update()}
+$('#solo').onclick=e=>{
+ const solo=pair.classList.toggle('solo')
+ pair.children[1].hidden=solo
+ $('#swap').hidden=solo
+ e.target.textContent=solo?'Compare two':'View one palette'
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>GoghTheme.set(b.dataset.mode))
+new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
+update()
+</script>
+</body>
+</html>

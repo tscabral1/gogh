@@ -1,0 +1,62 @@
+:root {
+  --light-status-success: #F0FDF4;
+  --light-status-success-foreground: #166534;
+  --dark-status-success: #102D20;
+  --dark-status-success-foreground: #86EFAC;
+  --light-status-error: #FEF2F2;
+  --light-status-error-foreground: #B91C1C;
+  --dark-status-error: #381A1A;
+  --dark-status-error-foreground: #FCA5A5;
+  --light-status-warning: #FFFBEB;
+  --light-status-warning-foreground: #92400E;
+  --dark-status-warning: #33250E;
+  --dark-status-warning-foreground: #FCD34D;
+  --light-status-info: #EFF6FF;
+  --light-status-info-foreground: #1D4ED8;
+  --dark-status-info: #152946;
+  --dark-status-info-foreground: #93C5FD;
+  --light-status-neutral: #F5F5F5;
+  --light-status-neutral-foreground: #404040;
+  --dark-status-neutral: #262626;
+  --dark-status-neutral-foreground: #E5E5E5;
+  --light-status-destructive: #B91C1C;
+  --light-status-destructive-foreground: #FFFFFF;
+  --dark-status-destructive: #F87171;
+  --dark-status-destructive-foreground: #240808;
+  --light-status-destructive-hover: #991B1B;
+  --dark-status-destructive-hover: #FCA5A5;
+  --light-status-destructive-active: #7F1D1D;
+  --dark-status-destructive-active: #EF4444;
+}
+:root[data-theme="light"] {
+  --status-success: var(--light-status-success);
+  --status-success-foreground: var(--light-status-success-foreground);
+  --status-error: var(--light-status-error);
+  --status-error-foreground: var(--light-status-error-foreground);
+  --status-warning: var(--light-status-warning);
+  --status-warning-foreground: var(--light-status-warning-foreground);
+  --status-info: var(--light-status-info);
+  --status-info-foreground: var(--light-status-info-foreground);
+  --status-neutral: var(--light-status-neutral);
+  --status-neutral-foreground: var(--light-status-neutral-foreground);
+  --status-destructive: var(--light-status-destructive);
+  --status-destructive-foreground: var(--light-status-destructive-foreground);
+  --status-destructive-hover: var(--light-status-destructive-hover);
+  --status-destructive-active: var(--light-status-destructive-active);
+}
+:root[data-theme="dark"] {
+  --status-success: var(--dark-status-success);
+  --status-success-foreground: var(--dark-status-success-foreground);
+  --status-error: var(--dark-status-error);
+  --status-error-foreground: var(--dark-status-error-foreground);
+  --status-warning: var(--dark-status-warning);
+  --status-warning-foreground: var(--dark-status-warning-foreground);
+  --status-info: var(--dark-status-info);
+  --status-info-foreground: var(--dark-status-info-foreground);
+  --status-neutral: var(--dark-status-neutral);
+  --status-neutral-foreground: var(--dark-status-neutral-foreground);
+  --status-destructive: var(--dark-status-destructive);
+  --status-destructive-foreground: var(--dark-status-destructive-foreground);
+  --status-destructive-hover: var(--dark-status-destructive-hover);
+  --status-destructive-active: var(--dark-status-destructive-active);
+}

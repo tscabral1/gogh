@@ -1,0 +1,30 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const {maskClock,clockInput}=await import('../dist/.gogh/scripts/times.mjs')
+ const b=await chromium.launch({channel:'chrome'})
+ try{
+  const p=await b.newPage({offline:true})
+  await p.setContent('<label>Time<input inputmode="numeric"></label>')
+  await p.addScriptTag({content:maskClock.toString()+'\n'+clockInput.toString()})
+  const f=p.getByRole('textbox')
+  await f.evaluate(el=>el.addEventListener('input',clockInput))
+  for(const width of [320,768,1024]){
+   await p.setViewportSize({width,height:720})
+   await f.evaluate(el=>el.removeAttribute('data-seconds'))
+   await f.fill('')
+   await f.pressSequentially('0907')
+   assert.equal(await f.inputValue(),'09:07')
+   await f.press('Backspace')
+   assert.equal(await f.inputValue(),'09:0')
+   await f.fill('')
+   await f.pressSequentially('2460')
+   assert.equal(await f.inputValue(),'24:60')
+   await f.fill('')
+   await f.evaluate(el=>el.setAttribute('data-seconds',''))
+   await f.pressSequentially('235959')
+   assert.equal(await f.inputValue(),'23:59:59')
+   console.log(width,'OK')
+  }
+ }finally{await b.close()}
+})()

@@ -1,0 +1,24 @@
+.gogh-upload {
+  box-sizing: border-box;
+  min-height: 120px;
+  padding: var(--space-4);
+  border: 1px dashed var(--border-field);
+  background-color: transparent;
+  font-family: var(--gogh-family);
+  font-size: .875rem;
+}
+.gogh-upload [data-upload-icon] { width: 24px; height: 24px; }
+.gogh-upload .gogh-field-helper { font-size: .75rem; }
+@media (min-width: 768px) {
+  .gogh-upload { min-height: 144px; padding: var(--space-6); }
+}
+@media (min-width: 1024px) {
+  .gogh-upload { min-height: 160px; }
+}
+@media (hover: hover) {
+  .gogh-upload:hover { background-color: var(--surface-hover); }
+}
+.gogh-upload[data-dragging="true"] {
+  background-color: var(--surface-selected);
+  border-color: var(--border-field-hover);
+}

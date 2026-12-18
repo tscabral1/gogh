@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gogh · Icon comparison</title>
+<script data-theme-key="gogh:research:icons">/*THEME*/</script>
+<style>
+/*CSS*/
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-page);color:var(--text-body);font:400 1rem/1.6 var(--gogh-family);--gap:var(--gogh-balanced-cards);--pad:var(--gogh-balanced-card-padding);--size:20px}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:var(--gogh-balanced-inline-margin)}
+header,.row,.tools,.group,.brand,.action,.folder,.panel-head,.pick{display:flex;align-items:center;gap:var(--space-2)}
+header,.row,.tools,.panel-head,.pick{justify-content:space-between;flex-wrap:wrap}
+header{min-height:72px;border-bottom:1px solid var(--border-default);padding-block:8px}
+.brand{font-size:1.25rem;letter-spacing:-.04em;font-weight:700}
+.mark{height:32px;width:32px;display:grid;place-items:center;border-radius:50%;background:var(--primary);color:var(--primary-foreground);font-size:1.125rem}
+h1,h2,h3,p{margin:0}
+.intro{padding-block:var(--gogh-balanced-groups)}
+.intro p{margin-top:12px;max-width:62ch}
+.muted,.intro p,footer,.caption{color:var(--text-helper)}
+.small,.caption,footer{font-size:.875rem;line-height:1.5}
+button,select{font:500 .875rem/1.4 var(--gogh-family);min-height:48px;min-width:48px;padding:8px 12px;color:inherit;background:transparent;border:0;border-radius:6px;cursor:pointer}
+select{background:var(--surface-input);border:1px solid var(--border-field);max-width:100%}
+.group{gap:0;flex-wrap:wrap}
+.group button{border-radius:0;border-bottom:2px solid transparent}
+.group button[aria-pressed=true]{border-bottom-color:currentColor;font-weight:600}
+.tools{border-block:1px solid var(--border-default);padding-block:8px;margin-bottom:var(--gap);gap:8px 20px}
+.tools label,.sizes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.875rem;font-weight:600}
+.outline{border:1px solid var(--border-field)}
+.matrix{display:grid;gap:0;background:var(--surface-card);border:1px solid var(--border-default);border-radius:8px;padding:0 var(--pad)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:12px;align-items:center;row-gap:4px}
+.strip+.strip{border-top:1px solid var(--border-divider)}
+.name{grid-column:1/-1}
+.name strong{font-size:1rem;font-weight:600;letter-spacing:-.015em}
+.name small{display:block;color:var(--text-helper);font-size:.8125rem}
+.cell{min-height:60px;display:grid;place-items:center;padding:4px;position:relative}
+.cell[aria-pressed=true]{background:var(--surface-selected)}
+.cell[aria-pressed=true]::after{content:'';position:absolute;bottom:0;width:24px;border-bottom:2px solid currentColor}
+svg{width:var(--size);height:var(--size);display:block;flex:none}
+.headings{display:none}
+.caption{margin:12px 0 0}
+.compare{margin-top:var(--gogh-balanced-sections)}
+.compare h2{margin-bottom:4px}
+.compare>.row{gap:12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);margin-top:var(--gap)}
+.pick{gap:12px;margin-bottom:12px;font-weight:600}
+.pick select{flex:1;min-width:140px}
+.demo{border:1px solid var(--border-default);border-radius:8px;background:var(--surface-card);overflow:hidden}
+.zoom{display:grid;place-items:center;padding:24px 12px;gap:16px;background:var(--surface-secondary);border-bottom:1px solid var(--border-default);text-align:center}
+.zoom svg{width:88px;height:88px}
+.zoom span{font-size:.875rem;color:var(--text-secondary);overflow-wrap:anywhere}
+.product{padding:var(--pad)}
+.panel-head{margin-bottom:20px}
+.toolbar{display:flex;gap:16px;flex-wrap:wrap}
+.action{min-height:48px;justify-content:center;background:var(--primary);color:var(--primary-foreground);border-radius:6px;padding:8px 12px;font-weight:500;font-size:.875rem}
+.search{display:flex;align-items:center;gap:8px;font-size:.875rem;color:var(--text-secondary);padding:8px 12px;border:1px solid var(--border-field);border-radius:6px;min-height:48px}
+.folder{min-height:60px;flex-wrap:wrap;padding:8px 0;font-size:.875rem;font-weight:500}
+.folder+.folder{border-top:1px solid var(--border-divider)}
+.folder .last{margin-left:auto}
+.bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-default);padding:16px var(--pad);color:var(--text-secondary)}
+.bottom div{display:grid;justify-items:center;gap:4px;font-size:.75rem}
+.details{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:4px}
+.details button{display:grid;gap:8px;justify-items:center;align-content:center;padding:8px 2px;min-height:76px;font-size:.75rem}
+.details button[aria-pressed=true]{background:var(--surface-selected);text-decoration:underline}
+footer{padding-block:40px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--text-body)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+footer a{color:var(--text-link)}
+@media(hover:hover){button:hover,select:hover{background:var(--surface-hover)}}
+button:active{background:var(--surface-selected)}
+@media(min-width:540px){.strip{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(min-width:768px){
+ .intro{padding-block:40px}.strip{grid-template-columns:minmax(152px,1.8fr) repeat(8,minmax(0,1fr));padding-block:4px}
+ .name{grid-column:1}.headings{display:grid;font-size:.75rem;color:var(--text-secondary);min-height:44px;text-align:center;overflow-wrap:anywhere}
+ .headings span:first-child{text-align:left}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:359px){.group button{padding-inline:8px}.toolbar{gap:8px}.sizes{gap:4px}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span class="mark" aria-hidden="true">G</span>Gogh</div>
+ <div class="group" aria-label="Theme" role="group"><button data-theme-choice="light">Light</button><button data-theme-choice="dark">Dark</button><button data-theme-choice="system">System</button></div>
+</header>
+<main>
+<div class="intro">
+ <h1 class="gogh-h2">Icon libraries</h1>
+ <p>Seven families, the same symbols. Compare the thickness of the strokes, the corners and the inner space of each drawing.</p>
+</div>
+<div class="tools">
+ <label>Group <select id="category"><option>Navigation</option><option>Actions</option><option>Tools</option></select></label>
+ <div class="sizes">Size <div class="group" role="group" aria-label="Pixel size"><button data-size="16">16</button><button data-size="20">20</button><button data-size="24">24</button><button data-size="32">32</button><button data-size="40">40</button></div>px</div>
+ <button class="outline" id="jump">Compare two ↓</button>
+</div>
+<div class="matrix" id="grid"></div>
+<p class="caption">Select an icon to enlarge it below. The size changes in all libraries, keeping the original trace ratio.</p>
+<section class="compare" aria-labelledby="compare">
+ <div class="row"><div><h2 id="compare" class="gogh-h3" tabindex="-1">Direct comparison</h2><p class="small muted">88px zoom and interface example.</p></div><button id="swap" class="outline">Swap libraries</button></div>
+ <div class="pair" id="pair"></div>
+ <div class="details" id="details" role="group" aria-label="Highlight symbol"></div>
+</section>
+</main>
+<footer>
+ <p>Gogh Visual Study. The choices on this page do not change the default project library.</p>
+ <details><summary>Sources of SVGs, credits and licenses</summary><div id="credits"></div></details>
+</footer>
+<script>
+const sets=/*SETS*/
+const license=/*FONT*/
+const titles=['Lucide','Phosphor','Tabler','Heroicons','Remix Icon','Hugeicons','Material Symbols']
+const variants=['Outline','Regular','Outline','Outline · 24','Line','Stroke Rounded','Outlined']
+const labels=['Start','Search','Folder','Calendar','Notifications','Settings','Profile','E-mail','Favorite','Cart','Edit','Delete','New','Close','Check','Forward','Download','Lock','View','Chart','Sun','Moon','More','Filters']
+const $=s=>document.querySelector(s)
+const each=(s,fn)=>document.querySelectorAll(s).forEach(fn)
+const letters='ABCDEFG'
+const compared=[0,1]
+let selected=0
+function icon(i,k){
+ const [,w,h,body]=sets[i].glyphs[k]
+ return '<svg aria-hidden="true" focusable="false" viewBox="0 0 '+w+' '+h+'">'+body+'</svg>'
+}
+function theme(){
+ each('[data-theme-choice]',b=>b.setAttribute('aria-pressed',b.dataset.themeChoice===GoghTheme.mode))
+}
+each('[data-theme-choice]',b=>b.onclick=()=>{GoghTheme.set(b.dataset.themeChoice);theme()})
+function size(px){
+ document.body.style.setProperty('--size',px+'px')
+ each('[data-size]',b=>b.setAttribute('aria-pressed',b.dataset.size===String(px)))
+}
+each('[data-size]',b=>b.onclick=()=>size(b.dataset.size))
+function jump(){$('#compare').focus({preventScroll:true});$('.compare').scrollIntoView()}
+$('#jump').onclick=jump
+function matrix(){
+ const start=$('#category').selectedIndex*8
+ const cols=labels.slice(start,start+8)
+ $('#grid').innerHTML='<div class="strip headings" aria-hidden="true"><span>Library</span>'+cols.map(l=>'<span>'+l+'</span>').join('')+'</div>'+
+ titles.map((title,i)=>'<div class="strip"><div class="name"><strong>'+letters[i]+' · '+title+'</strong><small>'+variants[i]+'</small></div>'+
+ cols.map((l,j)=>'<button class="cell" data-lib="'+i+'" data-symbol="'+(start+j)+'" aria-label="Enlarge '+l+' from '+title+'" title="'+l+' · '+sets[i].glyphs[start+j][0]+'">'+icon(i,start+j)+'</button>').join('')+'</div>').join('')
+ each('.cell',b=>b.onclick=()=>{
+   const index=+b.dataset.lib
+   if(!compared.includes(index)) compared[0]=index
+   selected=+b.dataset.symbol
+   render();jump()
+ })
+}
+function preview(i){
+ const g=k=>icon(i,k)
+ return '<div class="zoom">'+g(selected)+'<span>'+labels[selected]+' · '+sets[i].glyphs[selected][0]+'</span></div>'+
+ '<div role="img" aria-label="File browser sample using icons from '+titles[i]+'"><div class="product">'+
+ '<div class="panel-head"><h3 class="gogh-h4">Files</h3><div class="toolbar">'+g(4)+g(5)+g(6)+'</div></div>'+
+ '<div class="search">'+g(1)+'Search files</div>'+
+ '<div class="folder">'+g(2)+'Projects<span class="last">'+g(8)+'</span>'+g(22)+'</div>'+
+ '<div class="folder">'+g(2)+'Contracts<span class="last">'+g(17)+'</span>'+g(22)+'</div>'+
+ '<div class="action">'+g(12)+'New folder</div></div><div class="bottom">'+
+ [0,2,3,6].map(n=>'<div>'+g(n)+labels[n]+'</div>').join('')+'</div></div>'
+}
+function render(){
+ compared.forEach((i,k)=>{
+   const article=$('#pair').children[k]
+   article.querySelector('select').value=i
+   article.querySelector('.demo').innerHTML=preview(i)
+ })
+ each('.cell',b=>b.setAttribute('aria-pressed',+b.dataset.symbol===selected&&compared.includes(+b.dataset.lib)))
+ $('#details').innerHTML=labels.map((name,k)=>'<button data-zoom="'+k+'" aria-pressed="'+(k===selected)+'">'+icon(compared[0],k)+name+'</button>').join('')
+ each('[data-zoom]',b=>b.onclick=()=>{selected=+b.dataset.zoom;render();jump()})
+}
+for(let k=0;k<2;k++){
+ const a=document.createElement('article')
+ a.innerHTML='<label class="pick">Library '+(k+1)+'<select>'+titles.map((t,i)=>'<option value="'+i+'">'+letters[i]+' · '+t+'</option>').join('')+'</select></label><div class="demo"></div>'
+ a.querySelector('select').onchange=e=>{
+   const next=+e.target.value
+   if(compared[1-k]===next)compared[1-k]=compared[k]
+   compared[k]=next;render()
+ }
+ $('#pair').append(a)
+}
+$('#swap').onclick=()=>{compared.reverse();render()}
+$('#category').onchange=()=>{selected=$('#category').selectedIndex*8;matrix();render()}
+function credit(name,text,url){
+ const d=document.createElement('details'),s=document.createElement('summary'),a=document.createElement('a'),pre=document.createElement('pre')
+ s.textContent=name;a.href=url;a.textContent='View source';pre.textContent=text;d.append(s,a,pre);$('#credits').append(d)
+}
+sets.forEach((s,i)=>credit(titles[i]+' · '+s.author,s.license,'https://github.com/iconify/icon-sets/blob/master/json/'+s.id+'.json'))
+credit('Plus Jakarta Sans',license,'https://fontsource.org/fonts/plus-jakarta-sans')
+theme();size(20);matrix();render()
+</script>
+</body>
+</html>

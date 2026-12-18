@@ -1,0 +1,15 @@
+{
+  "gogh-width-dialog": "400px",
+  "gogh-width-modal-sm": "480px",
+  "gogh-width-modal-md": "640px",
+  "gogh-width-modal-lg": "800px",
+  "gogh-width-modal-xl": "960px",
+  "gogh-width-drawer": "400px",
+  "gogh-width-drawer-lg": "560px",
+  "gogh-width-popover": "320px",
+  "gogh-width-tooltip": "280px",
+  "gogh-dialog-gutter": "16px",
+  "gogh-modal-height": "85dvh",
+  "gogh-sheet-width": "100%",
+  "gogh-sheet-height": "90dvh"
+}

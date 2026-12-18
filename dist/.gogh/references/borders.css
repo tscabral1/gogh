@@ -1,0 +1,40 @@
+:root {
+  --border-width: 1px;
+  --border-indicator-width: 2px;
+  --light-border-subtle: var(--neutral-100);
+  --dark-border-subtle: var(--neutral-800);
+  --light-border-default: var(--neutral-200);
+  --dark-border-default: var(--neutral-700);
+  --light-border-emphasis: var(--neutral-300);
+  --dark-border-emphasis: var(--neutral-600);
+  --light-border-divider: var(--neutral-200);
+  --dark-border-divider: var(--neutral-700);
+  --light-border-field: var(--neutral-500);
+  --dark-border-field: var(--neutral-400);
+  --light-border-field-hover: var(--neutral-600);
+  --dark-border-field-hover: var(--neutral-300);
+  --light-color-focus: var(--neutral-900);
+  --dark-color-focus: var(--neutral-50);
+  --light-border-disabled: var(--neutral-200);
+  --dark-border-disabled: var(--neutral-700);
+}
+:root[data-theme="light"] {
+  --border-subtle: var(--light-border-subtle);
+  --border-default: var(--light-border-default);
+  --border-emphasis: var(--light-border-emphasis);
+  --border-divider: var(--light-border-divider);
+  --border-field: var(--light-border-field);
+  --border-field-hover: var(--light-border-field-hover);
+  --color-focus: var(--light-color-focus);
+  --border-disabled: var(--light-border-disabled);
+}
+:root[data-theme="dark"] {
+  --border-subtle: var(--dark-border-subtle);
+  --border-default: var(--dark-border-default);
+  --border-emphasis: var(--dark-border-emphasis);
+  --border-divider: var(--dark-border-divider);
+  --border-field: var(--dark-border-field);
+  --border-field-hover: var(--dark-border-field-hover);
+  --color-focus: var(--dark-color-focus);
+  --border-disabled: var(--dark-border-disabled);
+}

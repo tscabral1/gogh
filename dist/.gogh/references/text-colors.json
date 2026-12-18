@@ -1,0 +1,20 @@
+{
+  "light-text-heading": "var(--neutral-900)",
+  "dark-text-heading": "var(--neutral-50)",
+  "light-text-body": "var(--neutral-900)",
+  "dark-text-body": "var(--neutral-50)",
+  "light-text-secondary": "var(--neutral-700)",
+  "dark-text-secondary": "var(--neutral-300)",
+  "light-text-helper": "var(--neutral-600)",
+  "dark-text-helper": "var(--neutral-400)",
+  "light-text-label": "var(--neutral-800)",
+  "dark-text-label": "var(--neutral-200)",
+  "light-text-placeholder": "var(--neutral-500)",
+  "dark-text-placeholder": "var(--neutral-400)",
+  "light-text-link": "var(--neutral-900)",
+  "dark-text-link": "var(--neutral-50)",
+  "light-text-disabled": "var(--neutral-500)",
+  "dark-text-disabled": "var(--neutral-400)",
+  "light-text-on-primary": "var(--neutral-50)",
+  "dark-text-on-primary": "var(--neutral-900)"
+}

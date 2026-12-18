@@ -1,0 +1,82 @@
+:root[data-theme="light"] {
+  --choice-fill: var(--neutral-900);
+  --choice-check: #fff;
+}
+:root[data-theme="dark"] {
+  --choice-fill: var(--neutral-50);
+  --choice-check: var(--neutral-900);
+}
+.gogh-choices { display: flex; flex-direction: column; }
+.gogh-choices[data-inline]:not(:has(> :nth-child(4))) { flex-flow: row wrap; }
+.gogh-choice {
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-inline-size: var(--gogh-target-touch);
+  min-block-size: var(--gogh-target-touch);
+  font: 400 .875rem/1.5 var(--gogh-family);
+  cursor: pointer;
+}
+@media (any-pointer: fine) and (not (any-pointer: coarse)) {
+  :root:not([data-gogh-touch]) .gogh-choice {
+    min-inline-size: var(--gogh-target-fine);
+    min-block-size: var(--gogh-target-fine);
+  }
+}
+.gogh-choice > input {
+  appearance: none;
+  margin: 0;
+  box-sizing: border-box;
+  width: var(--gogh-size-checkbox);
+  height: var(--gogh-size-checkbox);
+  grid-area: 1 / 1;
+  border: var(--border-width) solid var(--border-field);
+  border-radius: var(--radius-sm);
+  background: var(--surface-input);
+  cursor: inherit;
+  transition: background-color var(--gogh-motion-normal) var(--ease-state),
+              border-color var(--gogh-motion-fast) var(--ease-color);
+}
+.gogh-choice > input[type="radio"] {
+  width: var(--gogh-size-radio);
+  height: var(--gogh-size-radio);
+  border-radius: var(--radius-full);
+  display: grid;
+  place-items: center;
+}
+.gogh-choice > input[type="radio"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--choice-fill);
+  border-radius: var(--radius-full);
+  opacity: 0;
+  transition: opacity var(--gogh-motion-normal) var(--ease-state);
+}
+.gogh-choice > input[type="radio"]:checked::before { opacity: 1; }
+.gogh-choice > input[type="checkbox"]:is(:checked,:indeterminate) { background: var(--choice-fill); }
+.gogh-choice > svg {
+  grid-area: 1 / 1;
+  place-self: center;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  color: var(--choice-check);
+  visibility: hidden;
+}
+.gogh-choice > input:checked:not(:indeterminate) ~ [data-check],
+.gogh-choice > input:indeterminate ~ [data-mixed] { visibility: visible; }
+@media (hover: hover) {
+  .gogh-choice:hover > input:enabled { border-color: var(--border-field-hover); }
+}
+.gogh-choice:has(> input:disabled) { cursor: not-allowed; }
+.gogh-choice > input:disabled:is([type="checkbox"],[type="radio"]) { background: var(--surface-secondary); }
+.gogh-choice > input:disabled ~ svg { color: var(--text-disabled); }
+.gogh-choice > span { grid-area: 1 / 2; }
+.gogh-choice > .gogh-field-helper { grid-area: 2 / 2; }
+@media (forced-colors: active) {
+  .gogh-choice > input { appearance: auto; }
+  .gogh-choice > svg, .gogh-choice > input[type="radio"]::before { display: none; }
+}

@@ -1,0 +1,281 @@
+:root {
+  --gogh-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  --gogh-display-font-size: clamp(2.75rem, 6vw, 4.5rem);
+  --gogh-display-font-weight: 700;
+  --gogh-display-line-height: 1.02;
+  --gogh-display-letter-spacing: -0.04em;
+  --gogh-h1-font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  --gogh-h1-font-weight: 700;
+  --gogh-h1-line-height: 1.08;
+  --gogh-h1-letter-spacing: -0.04em;
+  --gogh-h2-font-size: clamp(1.875rem, 3.5vw, 3rem);
+  --gogh-h2-font-weight: 700;
+  --gogh-h2-line-height: 1.12;
+  --gogh-h2-letter-spacing: -0.04em;
+  --gogh-h3-font-size: clamp(1.375rem, 2vw, 1.75rem);
+  --gogh-h3-font-weight: 700;
+  --gogh-h3-line-height: 1.2;
+  --gogh-h3-letter-spacing: -0.03em;
+  --gogh-h4-font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  --gogh-h4-font-weight: 700;
+  --gogh-h4-line-height: 1.25;
+  --gogh-h4-letter-spacing: -0.02em;
+  --gogh-h5-font-size: 1rem;
+  --gogh-h5-font-weight: 700;
+  --gogh-h5-line-height: 1.3;
+  --gogh-h5-letter-spacing: -0.015em;
+  --gogh-lead-lg-font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  --gogh-lead-lg-font-weight: 400;
+  --gogh-lead-lg-line-height: 1.4;
+  --gogh-lead-lg-letter-spacing: -0.015em;
+  --gogh-lead-font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  --gogh-lead-font-weight: 400;
+  --gogh-lead-line-height: 1.45;
+  --gogh-lead-letter-spacing: -0.01em;
+  --gogh-body-lg-font-size: 1.125rem;
+  --gogh-body-lg-font-weight: 400;
+  --gogh-body-lg-line-height: 1.6;
+  --gogh-body-lg-letter-spacing: normal;
+  --gogh-body-font-size: 1rem;
+  --gogh-body-font-weight: 400;
+  --gogh-body-line-height: 1.6;
+  --gogh-body-letter-spacing: normal;
+  --gogh-body-sm-font-size: 0.875rem;
+  --gogh-body-sm-font-weight: 400;
+  --gogh-body-sm-line-height: 1.5;
+  --gogh-body-sm-letter-spacing: normal;
+  --gogh-field-helper-font-size: 0.75rem;
+  --gogh-field-helper-font-weight: 400;
+  --gogh-field-helper-line-height: 1.5;
+  --gogh-field-helper-letter-spacing: normal;
+  --gogh-label-font-size: 0.875rem;
+  --gogh-label-font-weight: 500;
+  --gogh-label-line-height: 1.2;
+  --gogh-label-letter-spacing: normal;
+  --gogh-eyebrow-font-size: 0.75rem;
+  --gogh-eyebrow-font-weight: 500;
+  --gogh-eyebrow-line-height: 1.2;
+  --gogh-eyebrow-letter-spacing: 0.18em;
+  --gogh-meta-font-size: 0.75rem;
+  --gogh-meta-font-weight: 400;
+  --gogh-meta-line-height: 1.35;
+  --gogh-meta-letter-spacing: 0.01em;
+  --gogh-micro-font-size: 0.6875rem;
+  --gogh-micro-font-weight: 500;
+  --gogh-micro-line-height: 1.3;
+  --gogh-micro-letter-spacing: 0.04em;
+  --gogh-nav-font-size: 0.875rem;
+  --gogh-nav-font-weight: 500;
+  --gogh-nav-line-height: 1.25rem;
+  --gogh-nav-letter-spacing: normal;
+  --gogh-hero-button-font-size: 1.125rem;
+  --gogh-hero-button-font-weight: 500;
+  --gogh-hero-button-line-height: 1.75rem;
+  --gogh-hero-button-letter-spacing: normal;
+  --gogh-search-input-font-size: 1rem;
+  --gogh-search-input-font-weight: 400;
+  --gogh-search-input-line-height: 1.5rem;
+  --gogh-search-input-letter-spacing: normal;
+  --gogh-pair-caption-font-size: 0.75rem;
+  --gogh-pair-caption-font-weight: 600;
+  --gogh-pair-caption-line-height: 1rem;
+  --gogh-pair-caption-letter-spacing: normal;
+  --gogh-feature-title-font-size: 1.375rem;
+  --gogh-feature-title-font-weight: 600;
+  --gogh-feature-title-line-height: 1.3;
+  --gogh-feature-title-letter-spacing: -0.015em;
+}
+
+.gogh-display {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-display-font-size);
+  font-weight: var(--gogh-display-font-weight);
+  line-height: var(--gogh-display-line-height);
+  letter-spacing: var(--gogh-display-letter-spacing);
+}
+
+.gogh-h1 {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-h1-font-size);
+  font-weight: var(--gogh-h1-font-weight);
+  line-height: var(--gogh-h1-line-height);
+  letter-spacing: var(--gogh-h1-letter-spacing);
+}
+
+.gogh-h2 {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-h2-font-size);
+  font-weight: var(--gogh-h2-font-weight);
+  line-height: var(--gogh-h2-line-height);
+  letter-spacing: var(--gogh-h2-letter-spacing);
+}
+
+.gogh-h3 {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-h3-font-size);
+  font-weight: var(--gogh-h3-font-weight);
+  line-height: var(--gogh-h3-line-height);
+  letter-spacing: var(--gogh-h3-letter-spacing);
+}
+
+.gogh-h4 {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-h4-font-size);
+  font-weight: var(--gogh-h4-font-weight);
+  line-height: var(--gogh-h4-line-height);
+  letter-spacing: var(--gogh-h4-letter-spacing);
+}
+
+.gogh-h5 {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-h5-font-size);
+  font-weight: var(--gogh-h5-font-weight);
+  line-height: var(--gogh-h5-line-height);
+  letter-spacing: var(--gogh-h5-letter-spacing);
+}
+
+.gogh-lead-lg {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-lead-lg-font-size);
+  font-weight: var(--gogh-lead-lg-font-weight);
+  line-height: var(--gogh-lead-lg-line-height);
+  letter-spacing: var(--gogh-lead-lg-letter-spacing);
+}
+
+.gogh-lead {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-lead-font-size);
+  font-weight: var(--gogh-lead-font-weight);
+  line-height: var(--gogh-lead-line-height);
+  letter-spacing: var(--gogh-lead-letter-spacing);
+}
+
+.gogh-body-lg {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-body-lg-font-size);
+  font-weight: var(--gogh-body-lg-font-weight);
+  line-height: var(--gogh-body-lg-line-height);
+  letter-spacing: var(--gogh-body-lg-letter-spacing);
+}
+
+.gogh-body {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-body-font-size);
+  font-weight: var(--gogh-body-font-weight);
+  line-height: var(--gogh-body-line-height);
+  letter-spacing: var(--gogh-body-letter-spacing);
+}
+
+.gogh-body-sm {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-body-sm-font-size);
+  font-weight: var(--gogh-body-sm-font-weight);
+  line-height: var(--gogh-body-sm-line-height);
+  letter-spacing: var(--gogh-body-sm-letter-spacing);
+}
+
+.gogh-field-helper {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-field-helper-font-size);
+  font-weight: var(--gogh-field-helper-font-weight);
+  line-height: var(--gogh-field-helper-line-height);
+  letter-spacing: var(--gogh-field-helper-letter-spacing);
+  color: var(--text-helper);
+  text-align: start;
+  margin-block: var(--space-1) 0;
+  overflow-wrap: anywhere;
+}
+
+.gogh-label {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-label-font-size);
+  font-weight: var(--gogh-label-font-weight);
+  line-height: var(--gogh-label-line-height);
+  letter-spacing: var(--gogh-label-letter-spacing);
+}
+
+.gogh-eyebrow {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-eyebrow-font-size);
+  font-weight: var(--gogh-eyebrow-font-weight);
+  line-height: var(--gogh-eyebrow-line-height);
+  letter-spacing: var(--gogh-eyebrow-letter-spacing);
+  text-transform: uppercase;
+}
+
+.gogh-meta {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-meta-font-size);
+  font-weight: var(--gogh-meta-font-weight);
+  line-height: var(--gogh-meta-line-height);
+  letter-spacing: var(--gogh-meta-letter-spacing);
+}
+
+.gogh-micro {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-micro-font-size);
+  font-weight: var(--gogh-micro-font-weight);
+  line-height: var(--gogh-micro-line-height);
+  letter-spacing: var(--gogh-micro-letter-spacing);
+}
+
+.gogh-nav {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-nav-font-size);
+  font-weight: var(--gogh-nav-font-weight);
+  line-height: var(--gogh-nav-line-height);
+  letter-spacing: var(--gogh-nav-letter-spacing);
+}
+
+.gogh-hero-button {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-hero-button-font-size);
+  font-weight: var(--gogh-hero-button-font-weight);
+  line-height: var(--gogh-hero-button-line-height);
+  letter-spacing: var(--gogh-hero-button-letter-spacing);
+}
+
+.gogh-search-input {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-search-input-font-size);
+  font-weight: var(--gogh-search-input-font-weight);
+  line-height: var(--gogh-search-input-line-height);
+  letter-spacing: var(--gogh-search-input-letter-spacing);
+}
+
+.gogh-pair-caption {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-pair-caption-font-size);
+  font-weight: var(--gogh-pair-caption-font-weight);
+  line-height: var(--gogh-pair-caption-line-height);
+  letter-spacing: var(--gogh-pair-caption-letter-spacing);
+}
+
+.gogh-feature-title {
+  font-family: var(--gogh-family);
+  font-synthesis: none;
+  font-size: var(--gogh-feature-title-font-size);
+  font-weight: var(--gogh-feature-title-font-weight);
+  line-height: var(--gogh-feature-title-line-height);
+  letter-spacing: var(--gogh-feature-title-letter-spacing);
+}
