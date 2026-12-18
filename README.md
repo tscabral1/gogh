@@ -1,6 +1,6 @@
 # Gogh
 
-Gogh is a mobile-first web design skill for AI coding agents and chat models. It asks which design preferences to use, remembers your choices for each project, and checks interfaces for inconsistent styling, generic copy, and accessibility issues.
+Gogh is an **anti-AI slop** skill for mobile-first web design. It helps AI coding agents and chat models follow your design preferences instead of falling back on generic layouts and copy. Gogh remembers your choices for each project and checks interfaces for inconsistent styling and accessibility issues.
 
 ## Install with a prompt
 
